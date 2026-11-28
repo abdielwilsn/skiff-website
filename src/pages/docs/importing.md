@@ -32,7 +32,11 @@ Any of these can be gzipped (`.gz`), or inside a `.zip` that holds exactly one d
 3. Choose **Upload from this computer** and pick the file.
 4. Tick the confirmation box and press **Import**.
 
-The file uploads in 3 MB pieces with a progress bar, so large dumps work, even through the panel's own domain. Then the import runs as a job, with a live log. Uploaded files are deleted from the server afterwards.
+The file uploads in 3 MB pieces with a progress bar, so large dumps work, even through the panel's own domain. **Keep the page open until the job page appears**: leaving or reloading it stops the upload. If the connection stalls, Skiff retries, then tells you; for very large files or a slow connection, [copy the file to the server](#option-2-copy-the-file-to-the-server) instead.
+
+Then the import runs as a job, with a live log that ends with **Restored.** when it's done. Uploaded files are deleted from the server afterwards.
+
+> Before v0.4.5, the page showed no progress until the first 3 MB had uploaded, so it could look like nothing happened. Update Skiff, or wait for the job page to open.
 
 ## Option 2: copy the file to the server
 

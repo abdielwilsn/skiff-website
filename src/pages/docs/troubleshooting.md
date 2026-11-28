@@ -47,6 +47,12 @@ Nginx can't reach the app or PHP-FPM:
 
 Look at `laravel.log` on the site's Logs page. Typical causes are a missing `APP_KEY` (the default deploy script generates one), wrong database settings in `.env`, or `storage/` not writable. Running `php artisan optimize:clear` from Commands helps when a cached config is stale.
 
+### My site's domain shows the Skiff login page
+
+The site doesn't have HTTPS yet, and you opened it with `https://`. Before v0.4.5, Nginx answered HTTPS requests for a domain without a certificate with the panel, the only HTTPS site on the server. Press **Enable HTTPS** on the site's Overview, or open it with `http://` until then.
+
+From v0.4.5, Nginx turns away requests for domains it has no certificate or site for, so this can't happen. Your browser shows a connection error until you enable HTTPS.
+
 ### 404 for everything but the home page (static sites)
 
 Check the **output folder** on the Overview matches where the build writes. Client-side routes fall back to `index.html` automatically.
