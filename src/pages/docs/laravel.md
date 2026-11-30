@@ -32,7 +32,7 @@ On a Laravel site's Overview, the **Queue workers & scheduler** card sets:
 
 Workers restart if they crash, and after every deploy, rollback and `.env` change, so they always run the current code. **Restart workers** restarts them by hand.
 
-Using Horizon instead? Set worker processes to 0, run Horizon as a service of your own (see [long-running processes](#octane-reverb-and-other-long-running-processes)), and add `php artisan horizon:terminate` to the end of the deploy script so it restarts on new code.
+Using Horizon instead? Set worker processes to 0, run Horizon as a service of your own (see [long-running processes](#octane-and-other-long-running-processes)), and add `php artisan horizon:terminate` to the end of the deploy script so it restarts on new code.
 
 ## The scheduler
 
@@ -52,9 +52,30 @@ The default deploy script runs `config:clear` and `route:clear` before building,
 
 If the repository has a `package.json`, the deploy installs the site's Node.js version and runs `npm ci` (or `npm install`) and `npm run build`, so `public/build/manifest.json` exists before the site goes live. Choose **None** for Node.js on the Overview to skip it.
 
-## Octane, Reverb and other long-running processes
+## Reverb (websockets)
 
-Skiff supervises queue workers and the scheduler. For Octane, Reverb or a custom daemon, create a systemd service over SSH, running as `skiff` in `/home/skiff/<domain>/current`, and restart it from your deploy script.
+> Reverb support is new in Skiff v0.4.7.
+
+Skiff runs [Laravel Reverb](https://laravel.com/docs/reverb) for a site on its own domain, so browsers connect to `wss://your-domain/app/…` with no extra port or subdomain.
+
+1. Install Reverb in your app if you haven't: `php artisan install:broadcasting --reverb` on your computer, then commit and push.
+2. Deploy the site.
+3. On the site's Overview, press **Turn on Reverb** in the **Reverb (websockets)** card.
+
+Skiff then:
+
+- **fills in `.env`**: `REVERB_HOST` becomes the site's domain, `REVERB_PORT` 443 and `REVERB_SCHEME` https (80 and http until the site has HTTPS). `REVERB_APP_ID`, `REVERB_APP_KEY` and `REVERB_APP_SECRET` are kept if set, or generated. `VITE_REVERB_*` variables that refer to these (as Laravel's do) follow;
+- **runs Reverb** as the service `skiff-<domain>-reverb` on a local port, as the `skiff` user in the live release, restarted if it crashes and after every deploy;
+- **passes two paths to it in Nginx**: `/app/<REVERB_APP_KEY>` (the websocket) and `/apps/<REVERB_APP_ID>/…` (the API your app sends events to). Only those exact paths, so your own routes under `/app` keep working;
+- **deploys the site** if the address changed, so the front end is built with it.
+
+Your app sends events through the same address, so set `BROADCAST_CONNECTION=reverb` in `.env` (Laravel's installer does). Turning HTTPS on or off, or [changing the domain](/docs/sites#changing-a-sites-domain), updates Reverb's settings too; deploy afterwards so the front end picks them up. Reverb's output is on the site's Logs page.
+
+Moving from a server where Reverb listened on its own port (such as `reverb:start --port=8080`)? Skiff's setup replaces that: the old `REVERB_HOST` and `REVERB_PORT` are overwritten, and nothing needs to listen on 8080.
+
+## Octane and other long-running processes
+
+Skiff supervises queue workers, the scheduler and Reverb. For Octane or a custom daemon, create a systemd service over SSH, running as `skiff` in `/home/skiff/<domain>/current`, and restart it from your deploy script.
 
 ## Common Laravel settings
 
