@@ -38,7 +38,18 @@ The site's settings show the certificate's expiry date. Certbot's systemd timer 
 
 ## Behind Cloudflare
 
-With Cloudflare's proxy (orange cloud) on, set SSL/TLS to **Full (strict)** once the site has its certificate. To issue the first certificate, either turn the proxy off for a moment or make sure Cloudflare doesn't force HTTPS before the server has one.
+With Cloudflare's proxy on (the orange cloud next to the DNS record), visitors connect to Cloudflare, and Cloudflare connects to your server. Skiff notices when a domain resolves to Cloudflare and shows these steps on the site's **Domain & HTTPS** settings.
+
+**Until the site has its own certificate, `https://` visitors get Cloudflare's error 525** ("SSL handshake failed"): Cloudflare connects over HTTPS, and the server turns away HTTPS for domains it has no certificate for. To get one:
+
+1. In Cloudflare's **DNS** settings, click the orange cloud next to the domain so it turns grey (**DNS only**).
+2. In Skiff, press **Enable HTTPS** on the site's settings and wait for the job to finish.
+3. Turn the orange cloud back on.
+4. In Cloudflare, set **SSL/TLS → Overview → encryption mode** to **Full (strict)**, so Cloudflare checks the certificate.
+
+Step 1 is needed because Let's Encrypt checks the domain through Cloudflare, and with **Always Use HTTPS** on, Cloudflare redirects that check to HTTPS, which the server can't answer yet. If Always Use HTTPS is off, Enable HTTPS also works with the proxy on.
+
+Avoid Cloudflare's **Flexible** mode: Cloudflare then talks to your server over plain HTTP, and once the site redirects to HTTPS, browsers loop between the two.
 
 ## Laravel behind HTTPS
 

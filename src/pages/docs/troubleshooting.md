@@ -47,6 +47,10 @@ Nginx can't reach the app or PHP-FPM:
 
 Look at `laravel.log` on the site's Logs page. Typical causes are a missing `APP_KEY` (the default deploy script generates one), wrong database settings in `.env`, or `storage/` not writable. Running `php artisan optimize:clear` from Commands helps when a cached config is stale.
 
+### Cloudflare shows error 525
+
+The domain is behind Cloudflare's proxy and the site has no certificate on the server yet. See [Behind Cloudflare](/docs/https#behind-cloudflare) for the four steps.
+
 ### My site's domain shows the Skiff login page
 
 The site doesn't have HTTPS yet, and you opened it with `https://`. Before v0.4.5, Nginx answered HTTPS requests for a domain without a certificate with the panel, the only HTTPS site on the server. Press **Enable HTTPS** on the site's Overview, or open it with `http://` until then.

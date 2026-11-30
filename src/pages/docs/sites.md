@@ -57,6 +57,28 @@ Everything belongs to the `skiff` user. Nginx configs live in `/etc/nginx/sites-
 
 You can edit a site's Nginx config by hand. Skiff keeps your edits (and certbot's) when it changes the PHP version or HTTPS settings.
 
+## Changing a site's domain
+
+To move a site to another domain, such as from `app.example.com` to `use.example.com`:
+
+1. Point the new domain's DNS at the server (an **A record**, or a `CNAME` to a name that already points there).
+2. In the site's **Settings → Change domain**, enter the new domain, tick the box and press **Change domain**.
+
+> Changing a site's domain is new in Skiff v0.4.6.
+
+The change runs as a job:
+
+- **The site's files move** to `/home/skiff/<new domain>`, along with its git cache. Its code, `shared/` folder (`.env`, `storage/`, SQLite database), database, settings and push-to-deploy hook stay as they are.
+- **Nginx serves the new domain** right away, and the **old domain stops being served**. Any custom edits to the site's Nginx config are replaced with Skiff's default, because the old config named the old domain and its certificate.
+- **`.env` follows the new domain**: `APP_URL` and variables that hold the site's address, such as `SESSION_DOMAIN`, `SANCTUM_STATEFUL_DOMAINS` or `ALLOWED_HOSTS`. Mail, database and cache settings aren't changed, so `MAIL_FROM_ADDRESS` keeps its address.
+- **Queue workers, the scheduler or the app** restart under their new names.
+- **HTTPS:** the old domain's certificate doesn't cover the new one, so it's deleted. If the site had HTTPS, the job gets a certificate for the new domain (untick the box to skip that). Behind Cloudflare, see [Behind Cloudflare](/docs/https#behind-cloudflare) first.
+- **Then the site deploys** at its new path.
+
+Until that deploy finishes, the old folder is a link to the new one, so the live release keeps working; the deploy removes it. Releases from before the change can still be rolled back to. A Python app's releases from before the change can't, since their virtualenvs name the old folder.
+
+The site's Redis prefix and the name of its MySQL or PostgreSQL database stay as they were, so cached data, queued jobs and sessions carry over. Visitors to the old domain see nothing; if they should be sent to the new one, keep the old domain pointing elsewhere with a redirect, such as a Cloudflare redirect rule.
+
 ## Deleting a site
 
 **Settings → Delete site** (type the domain to confirm) removes:
