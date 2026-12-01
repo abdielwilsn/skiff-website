@@ -46,5 +46,6 @@ Press **Deploy**. The first deploy starts right away and streams its log. When i
 - **HTTPS**: on the site's **Settings** page, press **Enable HTTPS**. See [Domains and HTTPS](/docs/https).
 - **Push to deploy**: in **Settings → Git**, turn on auto-deploy so every push to the branch deploys.
 - **Environment variables**: edit the site's `.env` on its **Env variables** page. See [Environment variables](/docs/environment-variables).
-- **Queue workers and the scheduler**: on a Laravel site's Overview. See [Laravel and PHP](/docs/laravel).
+- **Queue workers and the scheduler**: on a Laravel site's **Processes** page. See [Laravel and PHP](/docs/laravel).
+- **Notifications**: tell Skiff where to reach you when a deploy fails or the disk fills up. See [Notifications](/docs/notifications).
 - **Backups**: they're on by default for every database. Add off-site storage on the **Backups** page. See [Backups and restores](/docs/backups).

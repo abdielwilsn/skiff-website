@@ -6,7 +6,7 @@ description: Point a domain at your server and get a free Let's Encrypt certific
 
 ## Pointing a domain at the server
 
-At your DNS provider, create an **A record** for the domain (and an **AAAA record** if the server has IPv6) with the server's IP address. For `www`, add a record for `www.example.com` too and create it as its own site, or redirect it at your DNS provider.
+At your DNS provider, create an **A record** for the domain (and an **AAAA record** if the server has IPv6) with the server's IP address. For `www`, add a record for `www.example.com` too and add it as a [redirect](#other-domains-aliases-and-redirects).
 
 DNS changes can take a few minutes to an hour to spread. Check with:
 
@@ -16,7 +16,7 @@ dig +short example.com
 
 ## Enabling HTTPS
 
-In the site's **Settings → Domain & HTTPS**, press **Enable HTTPS**. Skiff:
+On the site's **Domains** page, press **Enable HTTPS**. Skiff:
 
 1. Checks that the domain resolves, and warns if it points somewhere else.
 2. Installs certbot and its Nginx plugin the first time (kept out of provisioning so small servers don't pay for it until needed).
@@ -31,6 +31,21 @@ The site's settings show the certificate's expiry date. Certbot's systemd timer 
 - Its A record points at this server.
 - Port 80 is open to the internet, since Let's Encrypt checks over HTTP.
 - The site has been deployed once.
+
+## Other domains: aliases and redirects
+
+> New in Skiff v0.4.9.
+
+A site can answer on more than one domain. On its **Domains** page, under **Add a domain**, enter the domain and choose what it does:
+
+- **Serve the site**: the same pages at that address too, such as `krave.ng` next to `app.krave.ng`, or while you move users from one domain to another.
+- **Redirect**: visitors are sent to the site's own domain, keeping the path, with a permanent (301) redirect. Use it for `www.example.com` → `example.com` and for old domains, so search engines see one address.
+
+Point the domain's DNS at the server first. If the site has HTTPS, its certificate is renewed to cover the new domain too; if Let's Encrypt can't verify it yet, nothing changes and the job says why. **Redirect instead** / **Serve the site instead** switches an alias, and **Remove** stops serving it (and drops it from the certificate).
+
+The site's own domain stays its address: `APP_URL`, its folder, its certificate's name. If its Nginx config already lists other names in `server_name` (added by hand), the Domains page says so, and they're kept as domains of the site the next time you change these.
+
+Under the hood: served domains are added to `server_name` in the site's server block; redirects, and the HTTP side of served domains on an HTTPS site, are in `/etc/nginx/sites-available/skiff-<domain>.aliases`, which Skiff rewrites when the domains change. One certificate, named after the site's domain, covers them all.
 
 ## Removing HTTPS
 

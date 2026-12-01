@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/DocsLayout.astro
-title: Databases and Redis
-description: Install MySQL, PostgreSQL and Redis when you need them, give each site its own database and user, and have the connection written into .env for you.
+title: Databases, Redis and search
+description: Install MySQL, PostgreSQL, Redis, Meilisearch and Typesense when you need them, give each site its own database, user and search key, and have the connection written into .env for you.
 ---
 
 ## Installing a database server
@@ -48,6 +48,17 @@ Connect Redis when creating a site, or with **Use Redis** on its Overview:
 - **Other apps** get `REDIS_URL=redis://default:password@127.0.0.1:6379/0`.
 
 The site's app or workers restart to pick it up. Redis isn't backed up: it holds caches, sessions and queued jobs, which are meant to be short-lived.
+
+## Search engines
+
+> New in Skiff v0.4.9.
+
+The **Databases & search** page installs **Meilisearch** or **Typesense** in one click. Both listen on this server only:
+
+- **Meilisearch**: the official binary, as the `meilisearch` service on `127.0.0.1:7700`, data in `/var/lib/meilisearch`. Indexing uses at most a quarter of the server's memory.
+- **Typesense**: the official package, as the `typesense-server` service on `127.0.0.1:8108`, data in `/var/lib/typesense`.
+
+Connect a site with **Use Meilisearch** or **Use Typesense** on its Overview. Each site gets its own key, which only works for indexes (collections) starting with the site's prefix, like `app_example_com_`, so sites and their staging environments can't read or change each other's data. Laravel sites are set up for [Scout](/docs/laravel#search-with-laravel-scout); other apps get `MEILISEARCH_HOST` and `MEILISEARCH_KEY` (or `TYPESENSE_HOST`, `TYPESENSE_PORT`, `TYPESENSE_PROTOCOL` and `TYPESENSE_API_KEY`), and `SEARCH_INDEX_PREFIX` to name their indexes with.
 
 ## Connecting from your computer
 

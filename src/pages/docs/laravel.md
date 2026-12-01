@@ -25,14 +25,14 @@ sudo systemctl reload php8.4-fpm
 
 ## Queue workers
 
-On a Laravel site's Overview, the **Queue workers & scheduler** card sets:
+On a Laravel site's **Processes** page, the **Queue workers & scheduler** card sets:
 
 - **Worker processes** (0–10): each runs `php artisan queue:work` as a systemd service, `skiff-<domain>-worker@N`, as the `skiff` user in the live release, with the site's PHP.
 - **Options**: passed to `queue:work`, for example `redis --queue=high,default --tries=3 --timeout=90`.
 
 Workers restart if they crash, and after every deploy, rollback and `.env` change, so they always run the current code. **Restart workers** restarts them by hand.
 
-Using Horizon instead? Set worker processes to 0, run Horizon as a service of your own (see [long-running processes](#other-long-running-processes)), and add `php artisan horizon:terminate` to the end of the deploy script so it restarts on new code.
+Using Horizon instead? Set worker processes to 0 and run Horizon as a [daemon](#horizon-pulse-and-other-daemons).
 
 ## The scheduler
 
@@ -72,7 +72,7 @@ Skiff runs [Laravel Reverb](https://laravel.com/docs/reverb) for a site on its o
 
 1. Install Reverb in your app if you haven't: `php artisan install:broadcasting --reverb` on your computer, then commit and push.
 2. Deploy the site.
-3. On the site's Overview, press **Turn on Reverb** in the **Reverb (websockets)** card.
+3. On the site's **Processes** page, press **Turn on Reverb** in the **Reverb (websockets)** card.
 
 Skiff then:
 
@@ -97,7 +97,7 @@ Before turning it on:
 2. **Check your code doesn't keep request data between requests**: static properties, singletons that hold the current user or request, arrays that keep growing. Octane's docs list what to look for. Try it on a [staging environment](/docs/environments) first.
 3. **Trust Skiff's Nginx as a proxy**, so the app sees HTTPS and visitors' IP addresses. In `bootstrap/app.php`: `->withMiddleware(fn ($m) => $m->trustProxies(at: '127.0.0.1'))`.
 
-Then press **Turn on Octane** on the site's Overview, and tick the box. Skiff:
+Then press **Turn on Octane** on the site's **Processes** page, and tick the box. Skiff:
 
 - installs [FrankenPHP](https://frankenphp.dev) on the server, once (about 170 MB);
 - runs `php artisan octane:start --server=frankenphp` as the service `skiff-<domain>-octane`, on a local port, from the live release;
@@ -107,9 +107,30 @@ Octane restarts on every deploy, rollback, `.env` save and command, so it always
 
 FrankenPHP runs its own build of PHP (the latest version, with the common extensions), not the PHP version chosen for the site. Queue workers, the scheduler and commands keep using the site's PHP.
 
-## Other long-running processes
+## Horizon, Pulse and other daemons
 
-Skiff supervises queue workers, the scheduler, Reverb and Octane. For Horizon or a custom daemon, create a systemd service over SSH, running as `skiff` in `/home/skiff/<domain>/current`, and restart it from your deploy script.
+> New in Skiff v0.4.9.
+
+Skiff supervises queue workers, the scheduler, Reverb and Octane, and any other command as a [daemon](/docs/sites#daemons): on the site's **Processes** page, **Add a daemon** has buttons that fill in the usual ones.
+
+- **Horizon**: `php artisan horizon`, one process. Horizon runs your queue workers itself, so set **Worker processes** to 0. It's restarted on every deploy, so it always runs the new code (no `horizon:terminate` needed).
+- **Pulse**: `php artisan pulse:check`, for Pulse's server and custom recorders.
+- **Nightwatch**: `php artisan nightwatch:agent`.
+
+## Search with Laravel Scout
+
+> New in Skiff v0.4.9.
+
+Install **Meilisearch** or **Typesense** on the [Databases & search](/docs/databases#search-engines) page, then press **Use Meilisearch** (or **Use Typesense**) next to **Search** on the site's Overview. Skiff creates a key for the site that only works for indexes starting with its prefix (like `app_example_com_`), and sets in `.env`:
+
+| Meilisearch | Typesense |
+|---|---|
+| `SCOUT_DRIVER=meilisearch` | `SCOUT_DRIVER=typesense` |
+| `MEILISEARCH_HOST=http://127.0.0.1:7700` | `TYPESENSE_HOST=127.0.0.1`, `TYPESENSE_PORT=8108`, `TYPESENSE_PROTOCOL=http` |
+| `MEILISEARCH_KEY=` the site's key | `TYPESENSE_API_KEY=` the site's key |
+| `SCOUT_PREFIX=app_example_com_` | `SCOUT_PREFIX=app_example_com_` |
+
+Your app needs Scout and the engine's client: `composer require laravel/scout meilisearch/meilisearch-php http-interop/http-factory-guzzle`, or `composer require laravel/scout typesense/typesense-php`. Import existing records with `php artisan scout:import "App\Models\Post"` from Commands.
 
 ## Common Laravel settings
 

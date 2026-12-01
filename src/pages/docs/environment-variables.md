@@ -17,6 +17,12 @@ Open the site's **Env variables** page. It reads the file live from the server, 
 - Node.js and Python apps restart so they read the new values.
 - Static sites: variables only matter at build time, so deploy again to use them.
 
+## History
+
+> New in Skiff v0.4.9.
+
+**History** on the Env variables page lists every version of `.env` Skiff has seen: saved in the editor, written by Skiff (connecting a database, Redis or search, a domain change) or changed on the server some other way. Each shows which variables were added (+), changed (~) or removed (−), and the whole file on demand. **Restore this version** puts it back (the current one stays in the history) and restarts what reads `.env` when it starts. The last 30 versions of each site are kept, in the panel's database.
+
 ## Variables Skiff writes for you
 
 Skiff adds or updates some variables, and leaves the rest of the file alone:

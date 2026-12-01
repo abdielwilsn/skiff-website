@@ -45,6 +45,26 @@ On an environment, **Promote to production** deploys the **exact commit** that e
 
 Production keeps following its own branch. Merge the change there too, or production's next deploy (or push) builds that branch's tip again.
 
+## Pull request previews
+
+> New in Skiff v0.4.9.
+
+With previews on, every pull request in the site's repository gets its own environment at `pr-<number>.<preview domain>`, such as `pr-42.preview.example.com`:
+
+- **Created** when the pull request opens, from its branch, with its own database (when production's is managed by Skiff), its own Redis prefix and a copy of production's `.env`, like any environment.
+- **Deployed again** on every push to the pull request.
+- **Deleted**, with its database, when the pull request is closed or merged.
+- **HTTPS** if production has it, and production's [password](/docs/sites#password-protection) if it has one.
+- Skiff **comments the link** on the pull request.
+
+To turn it on:
+
+1. Turn on **push to deploy** for the production site (Settings → Git); previews use the same GitHub webhook.
+2. Add a wildcard DNS record pointing at the server, such as `*.preview.example.com`.
+3. On the **Environments** page, under **Pull request previews**, enter `preview.example.com` and press **Turn on**.
+
+Pull requests from forks aren't previewed: their code would run on your server. At most 5 previews run at once; past that, you get a notification instead.
+
 ## Deleting an environment
 
 Delete it from its own **Settings** page, like any site. Its database is kept and detached, like any deleted site's. A production site can't be deleted while it still has environments.

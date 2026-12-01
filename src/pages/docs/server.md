@@ -88,7 +88,7 @@ journalctl -u skiff -n 100
 
 ## System updates
 
-Skiff doesn't upgrade the operating system for you. Ubuntu installs security updates on its own with `unattended-upgrades` (on by default). For everything else, run now and then:
+Skiff doesn't upgrade the operating system for you. Ubuntu installs security updates on its own with `unattended-upgrades`; the [Security page](/docs/security#automatic-security-updates) shows whether it's on, turns it on, and can let the server reboot at night when an update needs it. For everything else, run now and then:
 
 ```bash
 sudo apt update && sudo apt upgrade

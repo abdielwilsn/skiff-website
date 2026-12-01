@@ -54,19 +54,41 @@ sudo skiff disable-2fa
 - **All sites share the `skiff` user**, so one site can read another site's files and `.env`. Don't host apps you don't trust next to ones that matter. Use separate servers.
 - **Redis is shared**. Sites use separate key prefixes, but a site with the Redis password can read any key.
 - **The panel admin is powerful.** Anyone who can log in can deploy code, read `.env` files and restore databases. Use a strong password and two-factor login.
-- Skiff doesn't manage the server's firewall. Open only 22, 80, 443, and 8090 until the panel has a domain. Consider `ufw`:
+- **The firewall is off until you turn it on** (Security page, below). Databases, Redis and search engines listen on localhost either way.
 
-```bash
-ufw allow OpenSSH && ufw allow 'Nginx Full' && ufw allow 8090/tcp && ufw enable
-```
+## The Security page
+
+> New in Skiff v0.4.9.
+
+The **Security** page in the sidebar turns on three protections, each in one click. Its top row shows which are on.
+
+### Firewall
+
+Turns away every incoming connection except:
+
+- **SSH**, on every port SSH listens on, plus 22, so you can't lock yourself out by turning it on;
+- **HTTP and HTTPS** (80 and 443);
+- **the panel's port** (8090). It stays open while the panel has no HTTPS domain, since that's how you reach it. Once it has one, you can close the port and use `https://<panel domain>` only;
+- any **other ports** you list, such as `8080, 3000/udp, 6000:6100/tcp`.
+
+It uses Ubuntu's `ufw`. Skiff's rules are marked `skiff` and replaced together when you save; rules you add yourself with `ufw` are kept. Many hosts also have a cloud firewall in their dashboard; it has to allow the same ports.
+
+### Brute-force protection
+
+Bans an address for an hour after 5 failed logins within 10 minutes, to SSH or to the panel, using `fail2ban` (jails `sshd` and `skiff-panel`). The page lists who is banned now and has **Unban** for each. If you lock yourself out, the ban ends after an hour, or lift it from another address. This comes on top of the panel's own limit (10 failed logins per address per 15 minutes) and two-factor login.
+
+### Automatic security updates
+
+Makes sure Ubuntu's `unattended-upgrades` installs security fixes every day: OpenSSL, the kernel, Nginx, PHP and the rest, without changing versions under your sites. Optionally, the server reboots at 04:00 (server time) when an update needs it; otherwise the page tells you when a reboot is waiting.
 
 ## Hardening checklist
 
 - [ ] Panel on its own domain with HTTPS
 - [ ] Two-factor login on, recovery codes saved
+- [ ] Firewall, brute-force protection and automatic updates on (Security page)
+- [ ] [Notifications](/docs/notifications) set up
 - [ ] Off-site backups to a bucket with versioning
 - [ ] SSH with keys only (`PasswordAuthentication no`)
-- [ ] Firewall allowing only the ports you use
 - [ ] Untrusted apps on separate servers
 
 ## Reporting a vulnerability

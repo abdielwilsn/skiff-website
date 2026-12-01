@@ -32,7 +32,7 @@ export const docsNav: { title: string; items: { href: string; label: string }[] 
   {
     title: "Data",
     items: [
-      { href: "/docs/databases", label: "Databases and Redis" },
+      { href: "/docs/databases", label: "Databases, Redis and search" },
       { href: "/docs/backups", label: "Backups and restores" },
       { href: "/docs/importing", label: "Importing a database" },
       { href: "/docs/moving-servers", label: "Moving to a new server" },
@@ -44,6 +44,7 @@ export const docsNav: { title: string; items: { href: string; label: string }[] 
       { href: "/docs/server", label: "Server and services" },
       { href: "/docs/panel", label: "The panel's address" },
       { href: "/docs/security", label: "Security" },
+      { href: "/docs/notifications", label: "Notifications" },
       { href: "/docs/updating", label: "Updating Skiff" },
       { href: "/docs/cli", label: "Command line" },
       { href: "/docs/troubleshooting", label: "Troubleshooting" },

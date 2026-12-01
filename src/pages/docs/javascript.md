@@ -11,7 +11,7 @@ description: Run Next.js, Nuxt, SvelteKit, Remix, Astro and any Node server unde
 | **Node.js app** | Next.js, Nuxt, SvelteKit (adapter-node), Remix / React Router, Astro (server output), Express, Fastify, NestJS, any Node server | Your start command runs as a systemd service; Nginx proxies the domain to it, WebSockets included. |
 | **Static site** | Vite (React, Vue, Svelte, Solid), Astro, Create React App, Next.js static export, plain HTML | Nginx serves the build's output folder from the live release, falling back to `index.html` for client-side routes. |
 
-Pick the framework on **New site**; it fills in the type, start command and output folder. All of them are editable later on the site's Overview.
+Pick the framework on **New site**; it fills in the type, start command and output folder. All of them are editable later on the site's **Processes** page (a static site's output folder is in **Settings**).
 
 ## Node.js versions
 
@@ -47,7 +47,7 @@ The app runs as a systemd service, `skiff-<domain>-app`, as the `skiff` user in 
 - `NODE_ENV=production`;
 - the variables in the site's `.env`.
 
-It restarts if it crashes, and on every deploy, rollback and `.env` save. **Restart** on the Overview restarts it by hand.
+It restarts if it crashes, and on every deploy, rollback and `.env` save. **Restart** on the **Processes** page restarts it by hand. Workers and other commands can run next to it as [daemons](/docs/sites#daemons).
 
 After switching to a new release, Skiff waits for the app to answer on its port. If it doesn't start, **the previous release is put back automatically**, and the deploy is marked failed with the app's last log lines.
 

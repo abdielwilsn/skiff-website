@@ -15,7 +15,7 @@ On **New site**, pick **Django**, **FastAPI**, **Flask** or **Other Python serve
 | Flask | `gunicorn app:app --bind "$HOST:$PORT" --workers 2 --access-logfile -` |
 | Other Python server | `python main.py`; your app must listen on `$PORT` |
 
-Change the module path (`main:app`, `app:app`) on the site's Overview if your app lives elsewhere.
+Change the module path (`main:app`, `app:app`) on the site's **Processes** page if your app lives elsewhere. Run Celery or RQ workers next to it as [daemons](/docs/sites#daemons).
 
 ## How Python is installed
 

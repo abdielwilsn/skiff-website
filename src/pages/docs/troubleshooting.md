@@ -53,13 +53,13 @@ The domain is behind Cloudflare's proxy and the site has no certificate on the s
 
 ### My site's domain shows the Skiff login page
 
-The site doesn't have HTTPS yet, and you opened it with `https://`. Before v0.4.5, Nginx answered HTTPS requests for a domain without a certificate with the panel, the only HTTPS site on the server. Press **Enable HTTPS** on the site's Overview, or open it with `http://` until then.
+The site doesn't have HTTPS yet, and you opened it with `https://`. Before v0.4.5, Nginx answered HTTPS requests for a domain without a certificate with the panel, the only HTTPS site on the server. Press **Enable HTTPS** on the site's **Domains** page, or open it with `http://` until then.
 
 From v0.4.5, Nginx turns away requests for domains it has no certificate or site for, so this can't happen. Your browser shows a connection error until you enable HTTPS.
 
 ### 404 for everything but the home page (static sites)
 
-Check the **output folder** on the Overview matches where the build writes. Client-side routes fall back to `index.html` automatically.
+Check the **output folder** in the site's **Settings** matches where the build writes. Client-side routes fall back to `index.html` automatically.
 
 ## HTTPS
 
