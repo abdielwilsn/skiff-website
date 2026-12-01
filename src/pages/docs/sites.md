@@ -47,6 +47,8 @@ While a job runs for a site, a bar at the top of its pages links to the job's lo
 
 Press **Ctrl K** (**⌘K** on a Mac) or <kbd>/</kbd> anywhere in the panel and type what you're after. It searches sites (by their other domains too), every page and section of the current site, server pages and settings, recent jobs, databases and these docs, and it knows the words people use: `ssl` finds HTTPS, `2fa` two-factor login, `horizon` daemons, `cron` cron jobs. Small typos are fine. It also runs actions: **Deploy**, **Maintenance mode**, **Run a speed test**. With nothing typed, it shows the pages you opened recently.
 
+The panel follows your system's light or dark setting. To pick one, open the account menu (your name at the bottom of the sidebar) and choose **System**, **Light** or **Dark**, or type "dark theme" in the search. The choice is remembered in that browser.
+
 ## Maintenance mode
 
 > New in Skiff v0.4.9.

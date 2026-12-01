@@ -36,7 +36,7 @@ const stacks = [
 const comingSoon = ["Ruby on Rails", "Go", "Bun", "Deno", "Elixir / Phoenix", "Docker"];
 
 const features = [
-  { icon: "zap", title: "git push is your deploy button", body: "Connect GitHub once. Every push to your branch builds and goes live through a signed webhook, and you watch the log stream as it happens." },
+  { icon: "zap", title: "git push is your deploy button", body: "Connect GitHub once. Every push to your branch builds and goes live through a signed webhook, and you watch each step tick off, with how long it took." },
   { icon: "rollback", title: "Atomic releases, instant rollback", body: "Each deploy builds in its own release directory and goes live with an atomic symlink swap. A broken build never touches production, and your last five releases are one click away." },
   { icon: "clock", title: "Workers, daemons and cron", body: "Queue workers, the scheduler, Horizon or any long-running command, and cron jobs for every kind of site, all supervised by systemd and restarted on every deploy, so nothing runs stale code." },
   { icon: "braces", title: "Apps that stay up", body: "Next.js, Nuxt, Django, FastAPI or your own server, supervised by systemd. If a new release doesn't boot, the previous one comes back automatically." },
@@ -47,7 +47,7 @@ const features = [
   { icon: "globe", title: "Every domain, one site", body: "Serve a site on several domains or redirect www and old ones to it, all on one certificate. Move it to a new domain without starting over, or put it in maintenance mode with a bypass link." },
   { icon: "envs", title: "Staging, then promote", body: "Give any site a staging environment on its own branch, domain, .env and database, behind a password if you like. When it looks right, promote the exact commit to production." },
   { icon: "branch", title: "A preview for every pull request", body: "Each pull request gets its own URL, database and HTTPS, deployed on every push and gone when it merges. Skiff comments the link on the pull request." },
-  { icon: "db", title: "Databases, Redis and search", body: "MySQL, PostgreSQL, Redis, Meilisearch and Typesense in one click. A database and a search key per site, wired into your .env before migrations run." },
+  { icon: "db", title: "Databases you can see into", body: "MySQL, PostgreSQL, Redis, Meilisearch and Typesense in one click, wired into your .env. Browse tables, filter rows and run SQL in the panel, read-only until you say otherwise." },
   { icon: "archive", title: "Backups you don't think about", body: "Every database dumped nightly and before each deploy, copied to any S3-compatible bucket, restorable in one click with a safety backup first. Moving in? Import a dump from your old server, with live upload progress." },
   { icon: "activity", title: "Know when something's off", body: "CPU, memory and disk charts, the state of every service and worker, and alerts by email, Slack, Discord or Telegram when a deploy fails or the disk fills up." },
   { icon: "terminal", title: "SSH is optional", body: "Run migrations, seeders or any Artisan or shell command, and edit .env, straight from the browser." },
@@ -61,6 +61,7 @@ const features = [
 
 const faqs = [
   { q: "Which stacks can I deploy today?", a: "Laravel; JavaScript (Next.js, Nuxt, SvelteKit, Remix, Astro and any Node server, plus static sites and SPAs built with Vite, Astro or Create React App); and Python (Django, FastAPI, Flask or any WSGI/ASGI app). Pick a preset when you create a site, then adjust the build and start commands if your setup is different." },
+  { q: "Can I look at my data without phpMyAdmin?", a: "Yes. The database browser shows each table's rows (sorted, filtered, page by page) and structure, runs SQL and exports CSV, for MySQL, PostgreSQL and Laravel's SQLite file. It's read-only unless you allow changes, and runs as the database's own user." },
   { q: "Which databases are supported?", a: "MySQL 8, PostgreSQL and Redis, each installed on demand and listening on localhost only, plus SQLite. Skiff creates a database and user per site and writes the connection into your .env: DB_* for Laravel, DATABASE_URL and REDIS_URL for everything else." },
   { q: "Can I have a staging site?", a: "Yes. Add a staging (or preview) environment to any site: same repo and setup, its own branch, domain, .env and database. Test there, then promote the exact commit to production in one click; production's database is backed up first." },
   { q: "Are my databases backed up?", a: "Nightly and before every deploy, kept on the server and optionally copied to S3, R2, B2, Spaces or any S3-compatible bucket. Restores take a safety backup first and are one click." },
@@ -103,7 +104,7 @@ const faqs = [
   <main>
     <section class="hero">
       <div class="wrap hero-inner">
-        <a class="eyebrow" href={`${repo}/releases/latest`} target="_blank" rel="noopener"><span class="pulse-dot"></span>v0.4.9 · Pull request previews, cron jobs, alerts and a firewall<span aria-hidden="true">→</span></a>
+        <a class="eyebrow" href={`${repo}/releases/latest`} target="_blank" rel="noopener"><span class="pulse-dot"></span>v0.5.0 · A database browser, a deploy timeline and dark mode<span aria-hidden="true">→</span></a>
         <h1>You push. It ships.<br /><span class="dim">On a server you own.</span></h1>
         <p class="lead">Skiff is a tiny panel you install on your own VPS. Point it at a repo (Laravel, Next.js, Nuxt, SvelteKit, Django, FastAPI or plain Node) and it handles the runtime, Nginx, TLS, databases, workers, builds and backups. You keep writing code.</p>
         <InstallCommand />
@@ -193,7 +194,7 @@ const faqs = [
             <p>SSH in and paste one command. Skiff verifies its own checksum, starts up and prints a one-time HTTPS setup link, with the certificate fingerprint to check it against.</p>
             <pre class="snippet"><code><span class="c">$</span> curl -fsSL …/install.sh | sudo bash
 <span class="ok">==&gt;</span> Verifying checksum
-<span class="ok">==&gt;</span> Skiff v0.4.9 is running.
+<span class="ok">==&gt;</span> Skiff v0.5.0 is running.
 <span class="c">Open https://your-ip:8090/setup…</span></code></pre>
           </li>
           <li>

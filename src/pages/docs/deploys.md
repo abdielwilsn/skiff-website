@@ -27,6 +27,10 @@ Jobs run one at a time on the server, in order. Each one has a live log on its j
 
 If any step fails before the switch, the unfinished release is deleted and the live site keeps running unchanged.
 
+### Watching a deploy
+
+A deploy's page shows its **steps** as it goes (fetching the code, installing, building, switching the release, configuring Nginx, restarting workers), each with a tick when done, how long it took and a bar to compare them, so you can see at a glance what's slow or where it failed. The full log is underneath; it folds away when a deploy succeeds and stays open when one fails.
+
 ## Push to deploy
 
 In a site's **Settings → Git**, **Turn on** adds a webhook to the GitHub repository. From then on, every push to the site's branch queues a deploy, and the job's title shows the commit and who pushed it.
