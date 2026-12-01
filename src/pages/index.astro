@@ -10,8 +10,8 @@ const stacks = [
   {
     lang: "PHP",
     title: "Laravel",
-    note: "PHP 8.2 – 8.5 per site, Composer, Artisan, migrations, queue workers and the scheduler.",
-    items: ["Laravel", "Inertia", "Livewire", "Filament"],
+    note: "PHP 8.2 – 8.5 per site, Composer, Artisan, migrations, queue workers, the scheduler and Reverb. Octane with FrankenPHP when you want it.",
+    items: ["Laravel", "Inertia", "Livewire", "Filament", "Reverb", "Octane"],
   },
   {
     lang: "JavaScript · server",
@@ -41,10 +41,13 @@ const features = [
   { icon: "clock", title: "Queues and cron, handled", body: "Run up to ten queue:work processes and the scheduler as supervised systemd services. They restart on every deploy, so your workers never run stale code." },
   { icon: "braces", title: "Apps that stay up", body: "Next.js, Nuxt, Django, FastAPI or your own server, supervised by systemd. If a new release doesn't boot, the previous one comes back automatically." },
   { icon: "node", title: "Pin your runtimes", body: "Pick PHP, Node.js and Python versions per site; Skiff installs them on first use. npm, pnpm or yarn is chosen from your lockfile." },
-  { icon: "lock", title: "TLS in one click", body: "Let's Encrypt certificates, HTTP→HTTPS redirects and automatic renewal, for your sites and for the panel itself." },
+  { icon: "lock", title: "TLS in one click", body: "Let's Encrypt certificates, HTTP→HTTPS redirects and automatic renewal, for your sites and for the panel itself. Behind Cloudflare? Skiff spots it and tells you exactly what HTTPS needs." },
+  { icon: "gauge", title: "Fast without the tuning", body: "PHP workers and MySQL memory sized from your server's RAM and adjustable without a restart. Gzip for every text response and year-long caching for your Vite build. Octane and OPcache are there when you choose to switch them on." },
+  { icon: "radio", title: "Real-time with Reverb", body: "Run Laravel Reverb on your site's own domain in one click. Skiff routes the WebSocket paths in Nginx, fills in the REVERB_* settings and restarts it on every deploy." },
+  { icon: "globe", title: "Change a domain, keep the site", body: "Move a site to a new domain without starting over. Nginx, the certificate, .env and workers follow along, and the server turns away domains it doesn't host." },
   { icon: "envs", title: "Staging, then promote", body: "Give any site a staging environment on its own branch, domain, .env and database. When it looks right, promote the exact commit to production." },
   { icon: "db", title: "MySQL, PostgreSQL & Redis", body: "Install each in one click. A database and user per site, wired into your .env (DB_* for Laravel, DATABASE_URL for the rest) before migrations run." },
-  { icon: "archive", title: "Backups you don't think about", body: "Every database dumped nightly and before each deploy, copied to any S3-compatible bucket, restorable in one click with a safety backup first." },
+  { icon: "archive", title: "Backups you don't think about", body: "Every database dumped nightly and before each deploy, copied to any S3-compatible bucket, restorable in one click with a safety backup first. Moving in? Import a dump from your old server, with live upload progress." },
   { icon: "activity", title: "Know when something's off", body: "CPU, memory and disk with 24-hour charts, plus the state of Nginx, your databases and every app and worker. Warnings before the disk fills up." },
   { icon: "terminal", title: "SSH is optional", body: "Run migrations, seeders or any Artisan or shell command, and edit .env, straight from the browser." },
   { icon: "list", title: "Logs where you need them", body: "Deploy output streams live; app, worker and scheduler logs are one tab away. Your deploy script is plain bash you can read and change." },
@@ -61,6 +64,9 @@ const faqs = [
   { q: "What's coming next?", a: "Ruby on Rails, Go, Bun, Deno, Phoenix and Docker images are on the list, along with notifications and preview deployments for pull requests. The core (releases, rollbacks, supervised processes, health checks, Nginx) already works for any language, so new stacks mostly need a preset. Tell us what you want first on GitHub." },
   { q: "What does it cost?", a: "Nothing. Skiff is free and runs on the server you already pay for, so there's no per-server or per-site fee." },
   { q: "What do I need?", a: "A fresh Ubuntu 22.04 or 24.04 VPS (x86 or ARM) with root access. A domain is optional to start; you'll want one for HTTPS." },
+  { q: "Can Skiff make my Laravel app faster?", a: "It starts fast: PHP-FPM and MySQL are sized from your server's memory (change both on the Server page, no restart), text responses are gzipped and Vite's build is cached by browsers for a year. Beyond that, two switches are yours to flip, never on by default: OPcache without file checks, and Laravel Octane, which runs your app on FrankenPHP with PHP-FPM as an automatic fallback." },
+  { q: "Can I move an app from another server?", a: "Yes. Create the site, paste your .env, import the database dump from your old server and point your DNS over. Queue workers, the scheduler and Reverb are set up from the panel, and the docs walk through the whole move." },
+  { q: "Does it work with Cloudflare?", a: "Yes. Skiff notices when a domain is behind Cloudflare's proxy and tells you what to do: issue the certificate with the cloud grey, then turn the proxy back on with SSL set to Full (strict)." },
   { q: "What happens when a deploy fails?", a: "Production keeps running. Every deploy builds in a fresh release directory and only goes live once each step succeeded. Node and Python apps are health-checked after the switch and rolled back automatically if they don't start." },
   { q: "How is the panel itself protected?", a: "It's served over HTTPS from the first start (self-signed until you give it a domain, then Let's Encrypt). Turn on two-factor login with any authenticator app; recovery codes and a server-side reset cover a lost phone. Sessions end after 12 hours idle, and you can sign out every other device. Deploys keep your GitHub token away from your apps, and the panel reads your sites' files with your apps' own permissions, never root's." },
   { q: "Where do my code and data go?", a: "Nowhere else. Skiff talks to GitHub through an OAuth app you own, and everything (settings, logs, databases) stays on your server." },
@@ -92,7 +98,7 @@ const faqs = [
   <main>
     <section class="hero">
       <div class="wrap hero-inner">
-        <a class="eyebrow" href={`${repo}/releases/latest`} target="_blank" rel="noopener"><span class="pulse-dot"></span>v0.4.2 · Two-factor login and HTTPS from the first click<span aria-hidden="true">→</span></a>
+        <a class="eyebrow" href={`${repo}/releases/latest`} target="_blank" rel="noopener"><span class="pulse-dot"></span>v0.4.8 · Octane, Reverb and a faster Laravel, your call<span aria-hidden="true">→</span></a>
         <h1>You push. It ships.<br /><span class="dim">On a server you own.</span></h1>
         <p class="lead">Skiff is a tiny panel you install on your own VPS. Point it at a repo (Laravel, Next.js, Nuxt, SvelteKit, Django, FastAPI or plain Node) and it handles the runtime, Nginx, TLS, databases, workers, builds and backups. You keep writing code.</p>
         <InstallCommand />
@@ -105,7 +111,7 @@ const faqs = [
 
     <section class="stats">
       <div class="wrap stats-grid">
-        <div><b>~13 MB</b><span>one static binary</span></div>
+        <div><b>~15 MB</b><span>one static binary</span></div>
         <div><b>~16 MB</b><span>RAM at idle</span></div>
         <div><b>1</b><span>command to install &amp; update</span></div>
         <div><b>$0</b><span>panel fees, ever</span></div>
@@ -182,7 +188,7 @@ const faqs = [
             <p>SSH in and paste one command. Skiff verifies its own checksum, starts up and prints a one-time HTTPS setup link, with the certificate fingerprint to check it against.</p>
             <pre class="snippet"><code><span class="c">$</span> curl -fsSL …/install.sh | sudo bash
 <span class="ok">==&gt;</span> Verifying checksum
-<span class="ok">==&gt;</span> Skiff v0.4.2 is running.
+<span class="ok">==&gt;</span> Skiff v0.4.8 is running.
 <span class="c">Open https://your-ip:8090/setup…</span></code></pre>
           </li>
           <li>
