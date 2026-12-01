@@ -30,9 +30,35 @@ Skiff is designed to run comfortably on a 1 GB VPS:
 
 - The panel itself idles at about 16 MB of RAM.
 - PHP-FPM pools use `ondemand` workers, so idle sites use no PHP memory.
-- MySQL and PostgreSQL are tuned down on machines with less than 2 GB of RAM.
+- MySQL and PostgreSQL are tuned down on machines with less than 2 GB of RAM, and given more memory on bigger ones (see [Performance](#performance)).
 - Jobs (deploys, backups, installs) run one at a time, so two builds never compete for memory.
 - `node_modules` is removed from releases that aren't live.
+
+## Performance
+
+> The Performance settings are new in Skiff v0.4.8.
+
+The **Server** page's **Performance** card decides how the server's memory is shared out, with suggested values worked out from its RAM:
+
+| Setting | What it does | Suggested |
+|---|---|---|
+| **PHP processes per PHP version** | How many PHP requests run at once, shared by every site on that PHP version. Processes start when requests arrive and stop after a minute idle, so a higher limit costs nothing until it's used. | About 40% of the RAM at 80 MB a process, from 5 to 64 (20 on a 4 GB server) |
+| **MySQL memory** | InnoDB's buffer pool, which keeps data and indexes in memory so queries skip the disk. | A quarter of the RAM, up to 8 GB (1 GB on a 4 GB server) |
+
+Saving runs a job: PHP-FPM reloads without dropping requests, and MySQL resizes its buffer pool while running, without a restart. MySQL sizes it in steps (1 GB once it has 1 GB or more, 128 MB below that), so Skiff rounds to the nearest step and says so in the job's log. New servers and newly installed PHP versions and MySQL start with the suggested values.
+
+If pages slow down under load while CPU and memory are fine, PHP processes are usually the limit: requests wait for a free one. Raise it while memory allows. Each process of a Laravel app with Filament or Livewire uses roughly 60 to 100 MB, which you can check with:
+
+```bash
+ps --no-headers -o rss -C php-fpm8.4 | awk '{s+=$1; n++} END {print n" processes, average "int(s/n/1024)" MB"}'
+```
+
+**Don't check PHP files for changes (OPcache)** is off by default. PHP normally checks each cached file for changes every couple of seconds; with this on, it never does, which saves that work on every request. Code then only changes when PHP-FPM reloads, which Skiff does on every deploy and rollback, and with this on, also after a `.env` save or a command. Leave it off if you edit PHP files on the server by hand.
+
+Two more things are on for every site, with nothing to set:
+
+- **Compression**: Nginx gzips CSS, JavaScript, JSON, SVG and fonts, not only HTML.
+- **Browser caching** for a Laravel site's Vite build (`/build/`): its file names change with their content, so browsers keep them for a year and still get new ones after a deploy. Existing sites get it on their next deploy.
 
 ## Server health
 

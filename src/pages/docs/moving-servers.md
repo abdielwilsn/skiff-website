@@ -72,6 +72,6 @@ scp root@old-server:/var/backups/skiff/mysql-app_example_com/20261127-030000-man
 These panels use the same building blocks as Skiff (Nginx, PHP-FPM, MySQL or PostgreSQL), so apps move without code changes:
 
 - **Deploy scripts**: Skiff's default Laravel script covers the usual steps. Copy across any custom steps you added.
-- **Daemons**: queue workers map to Skiff's worker count and options, and Reverb to its [Reverb switch](/docs/laravel#reverb-websockets). Horizon and other daemons need a [service of their own](/docs/laravel#octane-and-other-long-running-processes).
+- **Daemons**: queue workers map to Skiff's worker count and options, and Reverb to its [Reverb switch](/docs/laravel#reverb-websockets). Horizon and other daemons need a [service of their own](/docs/laravel#other-long-running-processes).
 - **Scheduler**: turn it on in the site's Overview instead of a cron entry.
 - **Database backups**: the `.sql.gz` files these panels produce import directly.
