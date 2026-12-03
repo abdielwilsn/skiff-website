@@ -14,9 +14,11 @@ The live site is unchanged; a failed deploy never switches over. Open the deploy
 
 - **`composer install` or `npm ci` failed**: usually a lockfile that's out of date with `composer.json` or `package.json`, or a package that needs a newer runtime. Commit an updated lockfile, or change the PHP or Node.js version on the Overview.
 - **Killed, or out of memory**: the build needs more RAM than the server has. Make sure swap is on (provisioning adds it below 2 GB), or build assets in CI and commit them.
+- **`cargo build` failed with `--locked`**: `Cargo.lock` is out of date with `Cargo.toml`. Run `cargo build` locally and commit the updated lockfile.
+- **`cargo build` was killed**: compiling Rust needs about 1.5 GB per parallel job. Skiff lowers the number of jobs on small servers, but 1 GB with little swap may still not be enough. Add swap or use a bigger server.
 - **`php artisan migrate` failed**: fix the migration and deploy again. Nothing was switched, and the backup taken before the deploy is on the Backups page.
 
-### The app didn't start (Node.js or Python)
+### The app didn't start (Node.js, Python, Rust or Go)
 
 Skiff put the previous release back. The log ends with the app's last output. Common causes:
 
@@ -40,7 +42,7 @@ If it belongs to an organization, the organization may restrict OAuth apps. See 
 
 Nginx can't reach the app or PHP-FPM:
 
-- **Node.js or Python**: the app is stopped or crashing. Check the site's **Logs** page, or `journalctl -u skiff-<domain>-app`.
+- **Node.js, Python, Rust or Go**: the app is stopped or crashing. Check the site's **Logs** page, or `journalctl -u skiff-<domain>-app`.
 - **Laravel**: PHP-FPM for the site's version isn't running: `systemctl status php8.4-fpm`.
 
 ### 500 error on a Laravel site

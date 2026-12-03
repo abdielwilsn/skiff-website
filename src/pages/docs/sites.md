@@ -12,10 +12,10 @@ Use **New site**, or **Deploy** next to a repository on the **Repositories** pag
 |---|---|
 | **Repository** | `owner/name` or a GitHub URL. Private repositories work once [GitHub is connected](/docs/github). |
 | **Branch** | The branch every deploy fetches, such as `main`. |
-| **Framework** | Picks the project type and defaults: Laravel, a Node.js framework, a static-site builder, or a Python framework. |
+| **Framework** | Picks the project type and defaults: Laravel, a Node.js framework, a static-site builder, a Python framework, Rust or Go. Skiff reads the repository and picks one for you. |
 | **Domain** | A domain pointing at the server, or the server's IP address for a quick test. One site per domain. |
 | **PHP / Node.js / Python** | The runtime versions this site uses. Each is installed the first time a site needs it. |
-| **Start command** | Node and Python apps: the command that starts the server. It must listen on `$PORT`. |
+| **Start command** | Node, Python, Rust and Go apps: the command that starts the server. It must listen on `$PORT`. |
 | **Output folder** | Static sites: the folder the build writes, such as `dist`. |
 | **Database** | Create a MySQL or PostgreSQL database for the site. |
 | **Redis** | Connect the server's Redis, with a key prefix of the site's own. |
@@ -34,7 +34,7 @@ Each site has a sidebar with these pages:
 - **Deployments**: the deploy history with logs, the kept releases, and **Roll back**. See [How deploys work](/docs/deploys).
 - **Environments**: staging and other environments of this site. See [Staging and environments](/docs/environments).
 - **Domains**: the site's domain, its other domains (aliases and redirects), HTTPS, and changing the domain. See [Domains and HTTPS](/docs/https).
-- **Processes**: what keeps running for the site: queue workers and the scheduler, daemons such as Horizon, Reverb and Octane for Laravel; the app server for Node.js and Python apps; and [cron jobs](#cron-jobs). See [Daemons](#daemons).
+- **Processes**: what keeps running for the site: queue workers and the scheduler, daemons such as Horizon, Reverb and Octane for Laravel; the app server for Node.js, Python, Rust and Go apps (plus queue workers and the scheduler for Laravel Rust); and [cron jobs](#cron-jobs). See [Daemons](#daemons).
 - **Speed**: how fast the site answers real visitors, and a speed test with advice. See [Speed](#speed).
 - **Env variables**: the site's `.env`. See [Environment variables](/docs/environment-variables).
 - **Commands**: run Artisan, npm, Django or shell commands in the site. See [Commands and logs](/docs/commands-and-logs).

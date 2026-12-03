@@ -27,6 +27,8 @@ export const docsNav: { title: string; items: { href: string; label: string }[] 
       { href: "/docs/laravel", label: "Laravel and PHP" },
       { href: "/docs/javascript", label: "JavaScript apps and static sites" },
       { href: "/docs/python", label: "Python apps" },
+      { href: "/docs/rust", label: "Rust apps" },
+      { href: "/docs/go", label: "Go apps" },
     ],
   },
   {
