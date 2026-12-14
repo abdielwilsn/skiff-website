@@ -197,6 +197,7 @@ h1 { font-weight: 600; font-size: clamp(42px, 6.4vw, 78px); line-height: 1.02; l
 .waitlist input::placeholder { color: #70707a; }
 .waitlist input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .waitlist button { height: 48px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .waitlist-note { margin-top: 12px; font-size: 13px; color: #85858f; }
 .waitlist-msg { margin-top: 14px; font-size: 14.5px; color: var(--ok); display: none; }
 .waitlist-msg.show { display: block; }

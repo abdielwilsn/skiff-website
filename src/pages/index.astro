@@ -208,6 +208,7 @@ php artisan optimize</code></pre>
             <div>
               <form class="waitlist" data-endpoint={waitlistEndpoint}>
                 <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email" />
+                <div class="hp" aria-hidden="true"><label>Company website<input type="text" name="company_url" tabindex="-1" autocomplete="off" /></label></div>
                 <button class="btn btn-white" type="submit">Join the waitlist</button>
               </form>
               <p class="waitlist-note">One email when Cloud opens. Prefer to self-host? It stays free and open source.</p>
@@ -269,8 +270,17 @@ php artisan optimize</code></pre>
       if (!form || !msg) return;
       const endpoint = form.dataset.endpoint ?? "";
       const email = (form.elements.namedItem("email") as HTMLInputElement)?.value ?? "";
+      const trap = (form.elements.namedItem("company_url") as HTMLInputElement)?.value ?? "";
       const btn = form.querySelector("button");
       msg.className = "waitlist-msg";
+      // Honeypot: a real person never sees or fills this field. If it has a
+      // value it's a bot — show success but don't send anything.
+      if (trap) {
+        msg.textContent = "You're on the list. We'll email you when Cloud opens.";
+        msg.classList.add("show");
+        form.reset();
+        return;
+      }
       if (!endpoint) {
         msg.textContent = "You're early — the waitlist opens with Cloud. Watch releases on GitHub to hear first.";
         msg.classList.add("show");
