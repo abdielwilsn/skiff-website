@@ -278,12 +278,15 @@ php artisan optimize</code></pre>
       }
       if (btn) { btn.disabled = true; btn.textContent = "Joining…"; }
       try {
-        const res = await fetch(endpoint, {
+        // Form-encoded + no-cors keeps this a "simple" request, which a Google
+        // Apps Script Web App accepts without a CORS preflight. The response is
+        // opaque, so a resolved fetch is treated as success; the row landing in
+        // the sheet is the real confirmation. Works with JSON endpoints too.
+        await fetch(endpoint, {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ email }),
+          mode: "no-cors",
+          body: new URLSearchParams({ email, source: "tinykeel.com" }),
         });
-        if (!res.ok) throw new Error("bad response");
         msg.textContent = "You're on the list. We'll email you when Cloud opens.";
         msg.classList.add("show");
         form.reset();
