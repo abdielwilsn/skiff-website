@@ -34,7 +34,7 @@ The installer:
 4. Prints a one-time setup link and the panel's certificate fingerprint.
 
 ```
-==> TinyKeel v0.4.2 is running.
+==> TinyKeel v0.5.3 is running.
 Finish setup at: https://203.0.113.7:8090/setup?token=…
 Your browser will warn once. Check that the certificate's SHA-256 fingerprint is:
   25:EF:0C:DA:…
@@ -46,7 +46,7 @@ Pass options after `bash -s --`:
 
 ```bash
 # A specific release
-curl -fsSL https://raw.githubusercontent.com/abdielwilsn/tinykeel/main/scripts/install.sh | sudo bash -s -- --version v0.4.2
+curl -fsSL https://raw.githubusercontent.com/abdielwilsn/tinykeel/main/scripts/install.sh | sudo bash -s -- --version v0.5.3
 # Another port for the panel (fresh installs only)
 curl -fsSL https://raw.githubusercontent.com/abdielwilsn/tinykeel/main/scripts/install.sh | sudo bash -s -- --port 9000
 ```

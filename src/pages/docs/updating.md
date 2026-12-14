@@ -33,7 +33,7 @@ Releases and their notes are on [GitHub](https://github.com/abdielwilsn/tinykeel
 To install a particular release, or go back to an earlier one:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/abdielwilsn/tinykeel/main/scripts/install.sh | sudo bash -s -- --version v0.4.2
+curl -fsSL https://raw.githubusercontent.com/abdielwilsn/tinykeel/main/scripts/install.sh | sudo bash -s -- --version v0.5.3
 ```
 
 Prefer going forward: if a release has a problem, the next one fixes it. If you do go back, take a backup of `/var/lib/tinykeel` first.
