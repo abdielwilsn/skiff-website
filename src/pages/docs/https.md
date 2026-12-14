@@ -16,7 +16,7 @@ dig +short example.com
 
 ## Enabling HTTPS
 
-On the site's **Domains** page, press **Enable HTTPS**. Skiff:
+On the site's **Domains** page, press **Enable HTTPS**. TinyKeel:
 
 1. Checks that the domain resolves, and warns if it points somewhere else.
 2. Installs certbot and its Nginx plugin the first time (kept out of provisioning so small servers don't pay for it until needed).
@@ -34,7 +34,7 @@ The site's settings show the certificate's expiry date. Certbot's systemd timer 
 
 ## Other domains: aliases and redirects
 
-> New in Skiff v0.4.9.
+> New in TinyKeel v0.4.9.
 
 A site can answer on more than one domain. On its **Domains** page, under **Add a domain**, enter the domain and choose what it does:
 
@@ -45,20 +45,20 @@ Point the domain's DNS at the server first. If the site has HTTPS, its certifica
 
 The site's own domain stays its address: `APP_URL`, its folder, its certificate's name. If its Nginx config already lists other names in `server_name` (added by hand), the Domains page says so, and they're kept as domains of the site the next time you change these.
 
-Under the hood: served domains are added to `server_name` in the site's server block; redirects, and the HTTP side of served domains on an HTTPS site, are in `/etc/nginx/sites-available/skiff-<domain>.aliases`, which Skiff rewrites when the domains change. One certificate, named after the site's domain, covers them all.
+Under the hood: served domains are added to `server_name` in the site's server block; redirects, and the HTTP side of served domains on an HTTPS site, are in `/etc/nginx/sites-available/tinykeel-<domain>.aliases`, which TinyKeel rewrites when the domains change. One certificate, named after the site's domain, covers them all.
 
 ## Removing HTTPS
 
-**Remove HTTPS** deletes the certificate and resets the site's Nginx config to Skiff's plain-HTTP template. Deleting a site also deletes its certificate.
+**Remove HTTPS** deletes the certificate and resets the site's Nginx config to TinyKeel's plain-HTTP template. Deleting a site also deletes its certificate.
 
 ## Behind Cloudflare
 
-With Cloudflare's proxy on (the orange cloud next to the DNS record), visitors connect to Cloudflare, and Cloudflare connects to your server. Skiff notices when a domain resolves to Cloudflare and shows these steps on the site's **Domain & HTTPS** settings.
+With Cloudflare's proxy on (the orange cloud next to the DNS record), visitors connect to Cloudflare, and Cloudflare connects to your server. TinyKeel notices when a domain resolves to Cloudflare and shows these steps on the site's **Domain & HTTPS** settings.
 
 **Until the site has its own certificate, `https://` visitors get Cloudflare's error 525** ("SSL handshake failed"): Cloudflare connects over HTTPS, and the server turns away HTTPS for domains it has no certificate for. To get one:
 
 1. In Cloudflare's **DNS** settings, click the orange cloud next to the domain so it turns grey (**DNS only**).
-2. In Skiff, press **Enable HTTPS** on the site's settings and wait for the job to finish.
+2. In TinyKeel, press **Enable HTTPS** on the site's settings and wait for the job to finish.
 3. Turn the orange cloud back on.
 4. In Cloudflare, set **SSL/TLS → Overview → encryption mode** to **Full (strict)**, so Cloudflare checks the certificate.
 

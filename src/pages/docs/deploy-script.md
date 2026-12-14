@@ -8,8 +8,8 @@ description: Each site builds with a plain bash script you can read and change. 
 
 The deploy script is in the site's **Settings → Deploy script**. During a deploy it runs:
 
-- in the new release's folder, which is also `$SKIFF_SITE_PATH`,
-- as the unprivileged `skiff` user, never root,
+- in the new release's folder, which is also `$TINYKEEL_SITE_PATH`,
+- as the unprivileged `tinykeel` user, never root,
 - with the site's PHP, Composer, Node.js and npm (or Python, uv and the release's `.venv`) first on `PATH`,
 - under `set -eo pipefail`, so **the first failing command stops the deploy** and the live site stays as it was.
 
@@ -19,12 +19,12 @@ Output streams to the job log as it runs. **Reset to default** puts back the def
 
 | Variable | Value |
 |---|---|
-| `SKIFF_SITE_PATH` | The release being built (the working directory) |
-| `SKIFF_RELEASE` | The release's id, such as `20261127093734` |
-| `SKIFF_SHARED_PATH` | `/home/skiff/<domain>/shared` |
-| `SKIFF_BRANCH` | The branch being deployed |
-| `SKIFF_DOMAIN` | The site's domain |
-| `SKIFF_PHP`, `SKIFF_NODE`, `SKIFF_PYTHON` | The site's runtime versions |
+| `TINYKEEL_SITE_PATH` | The release being built (the working directory) |
+| `TINYKEEL_RELEASE` | The release's id, such as `20261127093734` |
+| `TINYKEEL_SHARED_PATH` | `/home/tinykeel/<domain>/shared` |
+| `TINYKEEL_BRANCH` | The branch being deployed |
+| `TINYKEEL_DOMAIN` | The site's domain |
+| `TINYKEEL_PHP`, `TINYKEEL_NODE`, `TINYKEEL_PYTHON` | The site's runtime versions |
 
 `COMPOSER_NO_INTERACTION=1` is set as well. Python scripts load the site's `.env` into the environment themselves (see below). Laravel reads `.env` on its own.
 
@@ -109,7 +109,7 @@ fi
 php artisan db:seed --force
 ```
 
-**Restart Horizon** instead of using Skiff's queue workers:
+**Restart Horizon** instead of using TinyKeel's queue workers:
 
 ```bash
 php artisan horizon:terminate
@@ -120,7 +120,7 @@ php artisan horizon:terminate
 **Skip a step on some branches**:
 
 ```bash
-if [ "$SKIFF_BRANCH" = main ]; then
+if [ "$TINYKEEL_BRANCH" = main ]; then
     php artisan migrate --force
 fi
 ```
@@ -129,4 +129,4 @@ fi
 
 ## Upgrades to the default
 
-When a new Skiff version improves a default script, sites still using an older default **unchanged** are upgraded automatically when Skiff starts. Scripts you've edited are never touched.
+When a new TinyKeel version improves a default script, sites still using an older default **unchanged** are upgraded automatically when TinyKeel starts. Scripts you've edited are never touched.

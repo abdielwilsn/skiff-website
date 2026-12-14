@@ -1,16 +1,16 @@
 ---
 layout: ../../layouts/DocsLayout.astro
 title: Go apps
-description: Deploy any Go web server (net/http, Gin, Echo, Fiber, Chi). Skiff compiles it on the server with the latest Go, keeps the build cache between deploys, and runs the binary behind Nginx.
+description: Deploy any Go web server (net/http, Gin, Echo, Fiber, Chi). TinyKeel compiles it on the server with the latest Go, keeps the build cache between deploys, and runs the binary behind Nginx.
 ---
 
 ## Creating a Go site
 
-On **New site**, pick **Go**. When you pick a repository, Skiff spots its `go.mod` and chooses Go for you. Node.js is optional; it's used only if the repository has a `package.json`, for example to build a front end that the app embeds or serves.
+On **New site**, pick **Go**. When you pick a repository, TinyKeel spots its `go.mod` and chooses Go for you. Node.js is optional; it's used only if the repository has a `package.json`, for example to build a front end that the app embeds or serves.
 
 ## How Go is installed
 
-The first Go deploy downloads the latest stable Go from [go.dev](https://go.dev/dl/) into `/opt/skiff/go`, checking it against the SHA-256 in go.dev's own release list. Go is owned by root. Skiff checks for a new release at most once a week, during a deploy. If go.dev can't be reached, the deploy carries on with the Go it has.
+The first Go deploy downloads the latest stable Go from [go.dev](https://go.dev/dl/) into `/opt/tinykeel/go`, checking it against the SHA-256 in go.dev's own release list. Go is owned by root. TinyKeel checks for a new release at most once a week, during a deploy. If go.dev can't be reached, the deploy carries on with the Go it has.
 
 If your `go.mod` asks for a newer Go than the one installed (its `go` or `toolchain` line), Go fetches that version itself, verified by Go's checksum database. A C compiler is installed too, so packages that use cgo, such as `mattn/go-sqlite3`, build.
 
@@ -24,13 +24,13 @@ The default deploy script:
 
 To build a different package, set `PKG` in the deploy script on the **Settings** page, for example `PKG=./cmd/api`.
 
-**Build cache.** Each site keeps Go's build cache between deploys (in `shared/.go-build`), so a deploy recompiles only what changed. Downloaded modules are shared by all sites, in the `skiff` user's `~/go`. A `vendor/` folder is used automatically when the repository has one. **Clear the build cache** on the **Commands** page clears it by hand.
+**Build cache.** Each site keeps Go's build cache between deploys (in `shared/.go-build`), so a deploy recompiles only what changed. Downloaded modules are shared by all sites, in the `tinykeel` user's `~/go`. A `vendor/` folder is used automatically when the repository has one. **Clear the build cache** on the **Commands** page clears it by hand.
 
 ## Running the app
 
-The start command (`bin/app` by default) runs as a systemd service, `skiff-<domain>-app`, as the `skiff` user in the live release, with:
+The start command (`bin/app` by default) runs as a systemd service, `tinykeel-<domain>-app`, as the `tinykeel` user in the live release, with:
 
-- `PORT` set to the site's port and `HOST=127.0.0.1`. Skiff sets these last, so a value in `.env` can't move the app away from the port Nginx proxies to;
+- `PORT` set to the site's port and `HOST=127.0.0.1`. TinyKeel sets these last, so a value in `.env` can't move the app away from the port Nginx proxies to;
 - `GIN_MODE=release`, unless `.env` sets it;
 - the variables in the site's `.env`.
 
@@ -45,7 +45,7 @@ Nginx forwards the domain to the app, passing WebSockets and server-sent events 
 
 ## Databases
 
-With a new MySQL or PostgreSQL database, Skiff writes `DATABASE_URL` into `.env`, and with Redis, `REDIS_URL`. Read them with `os.Getenv`. Run migrations in the deploy script, after the build, for example `bin/app migrate` or `go run github.com/pressly/goose/v3/cmd/goose ...`.
+With a new MySQL or PostgreSQL database, TinyKeel writes `DATABASE_URL` into `.env`, and with Redis, `REDIS_URL`. Read them with `os.Getenv`. Run migrations in the deploy script, after the build, for example `bin/app migrate` or `go run github.com/pressly/goose/v3/cmd/goose ...`.
 
 ## Workers and cron jobs
 

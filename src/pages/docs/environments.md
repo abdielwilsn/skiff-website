@@ -32,10 +32,10 @@ The copied `.env` is adjusted for the new environment:
 
 ## Databases
 
-- A site whose MySQL or PostgreSQL database Skiff manages gets a **separate database** for each environment, of the same engine. Staging's migrations and test data never touch production's.
+- A site whose MySQL or PostgreSQL database TinyKeel manages gets a **separate database** for each environment, of the same engine. Staging's migrations and test data never touch production's.
 - A site using Redis shares the server's Redis, with a key prefix of the environment's own, so cache and queue keys never mix.
 - SQLite files live in each environment's own folder anyway.
-- If production's `.env` points at a database server Skiff doesn't manage, the copy points there too. Change it on the environment's Env variables page.
+- If production's `.env` points at a database server TinyKeel doesn't manage, the copy points there too. Change it on the environment's Env variables page.
 
 To give staging realistic data, [import](/docs/importing) a production backup into its database.
 
@@ -47,15 +47,15 @@ Production keeps following its own branch. Merge the change there too, or produc
 
 ## Pull request previews
 
-> New in Skiff v0.4.9.
+> New in TinyKeel v0.4.9.
 
 With previews on, every pull request in the site's repository gets its own environment at `pr-<number>.<preview domain>`, such as `pr-42.preview.example.com`:
 
-- **Created** when the pull request opens, from its branch, with its own database (when production's is managed by Skiff), its own Redis prefix and a copy of production's `.env`, like any environment.
+- **Created** when the pull request opens, from its branch, with its own database (when production's is managed by TinyKeel), its own Redis prefix and a copy of production's `.env`, like any environment.
 - **Deployed again** on every push to the pull request.
 - **Deleted**, with its database, when the pull request is closed or merged.
 - **HTTPS** if production has it, and production's [password](/docs/sites#password-protection) if it has one.
-- Skiff **comments the link** on the pull request.
+- TinyKeel **comments the link** on the pull request.
 
 To turn it on:
 

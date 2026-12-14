@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/DocsLayout.astro
 title: Server and services
-description: What provisioning installs, how Skiff keeps small servers lean, and the Server page's health view.
+description: What provisioning installs, how TinyKeel keeps small servers lean, and the Server page's health view.
 ---
 
 ## Provisioning
@@ -12,21 +12,21 @@ description: What provisioning installs, how Skiff keeps small servers lean, and
 - **PHP 8.4** with FPM and the common extensions, plus **Composer**;
 - **Git**, curl, unzip and other basics;
 - a **swap file** on servers with less than 2 GB of RAM;
-- the unprivileged **`skiff` user** that all sites run as.
+- the unprivileged **`tinykeel` user** that all sites run as.
 
 It's safe to run again: it only adds what's missing. Everything else is installed the first time it's needed:
 
 | Installed when | What |
 |---|---|
 | A site picks a PHP version | That PHP version and its FPM pool |
-| A site has a `package.json` | That Node.js version, in `/opt/skiff/node` |
-| The first Python site | uv and that Python version, in `/opt/skiff` |
+| A site has a `package.json` | That Node.js version, in `/opt/tinykeel/node` |
+| The first Python site | uv and that Python version, in `/opt/tinykeel` |
 | You install it on the Databases page | MySQL, PostgreSQL or Redis |
 | The first HTTPS certificate | certbot and its Nginx plugin |
 
 ## Built for small servers
 
-Skiff is designed to run comfortably on a 1 GB VPS:
+TinyKeel is designed to run comfortably on a 1 GB VPS:
 
 - The panel itself idles at about 16 MB of RAM.
 - PHP-FPM pools use `ondemand` workers, so idle sites use no PHP memory.
@@ -36,7 +36,7 @@ Skiff is designed to run comfortably on a 1 GB VPS:
 
 ## Performance
 
-> The Performance settings are new in Skiff v0.4.8.
+> The Performance settings are new in TinyKeel v0.4.8.
 
 The **Server** page's **Performance** card decides how the server's memory is shared out, with suggested values worked out from its RAM:
 
@@ -45,7 +45,7 @@ The **Server** page's **Performance** card decides how the server's memory is sh
 | **PHP processes per PHP version** | How many PHP requests run at once, shared by every site on that PHP version. Processes start when requests arrive and stop after a minute idle, so a higher limit costs nothing until it's used. | About 40% of the RAM at 80 MB a process, from 5 to 64 (20 on a 4 GB server) |
 | **MySQL memory** | InnoDB's buffer pool, which keeps data and indexes in memory so queries skip the disk. | A quarter of the RAM, up to 8 GB (1 GB on a 4 GB server) |
 
-Saving runs a job: PHP-FPM reloads without dropping requests, and MySQL resizes its buffer pool while running, without a restart. MySQL sizes it in steps (1 GB once it has 1 GB or more, 128 MB below that), so Skiff rounds to the nearest step and says so in the job's log. New servers and newly installed PHP versions and MySQL start with the suggested values.
+Saving runs a job: PHP-FPM reloads without dropping requests, and MySQL resizes its buffer pool while running, without a restart. MySQL sizes it in steps (1 GB once it has 1 GB or more, 128 MB below that), so TinyKeel rounds to the nearest step and says so in the job's log. New servers and newly installed PHP versions and MySQL start with the suggested values.
 
 If pages slow down under load while CPU and memory are fine, PHP processes are usually the limit: requests wait for a free one. Raise it while memory allows. Each process of a Laravel app with Filament or Livewire uses roughly 60 to 100 MB, which you can check with:
 
@@ -53,7 +53,7 @@ If pages slow down under load while CPU and memory are fine, PHP processes are u
 ps --no-headers -o rss -C php-fpm8.4 | awk '{s+=$1; n++} END {print n" processes, average "int(s/n/1024)" MB"}'
 ```
 
-**Don't check PHP files for changes (OPcache)** is off by default. PHP normally checks each cached file for changes every couple of seconds; with this on, it never does, which saves that work on every request. Code then only changes when PHP-FPM reloads, which Skiff does on every deploy and rollback, and with this on, also after a `.env` save or a command. Leave it off if you edit PHP files on the server by hand.
+**Don't check PHP files for changes (OPcache)** is off by default. PHP normally checks each cached file for changes every couple of seconds; with this on, it never does, which saves that work on every request. Code then only changes when PHP-FPM reloads, which TinyKeel does on every deploy and rollback, and with this on, also after a `.env` save or a command. Leave it off if you edit PHP files on the server by hand.
 
 Two more things are on for every site, with nothing to set:
 
@@ -64,34 +64,34 @@ Two more things are on for every site, with nothing to set:
 
 The **Server** page shows:
 
-- CPU, memory, swap and disk use, load and uptime, with a 24-hour chart of each (sampled every minute and kept in memory, so it starts over when Skiff restarts);
+- CPU, memory, swap and disk use, load and uptime, with a 24-hour chart of each (sampled every minute and kept in memory, so it starts over when TinyKeel restarts);
 - whether Nginx, PHP-FPM, MySQL, PostgreSQL, Redis and every site process (app servers, queue workers, schedulers) are running.
 
 The dashboard repeats the key numbers and warns when the disk is over 85% full, memory is over 90% used, or a service has failed.
 
-## Services Skiff manages
+## Services TinyKeel manages
 
 | Service | Name |
 |---|---|
-| The panel | `skiff` |
-| A Node or Python app | `skiff-<domain>-app` |
-| Laravel queue workers | `skiff-<domain>-worker@1`, `@2`… |
-| Laravel scheduler | `skiff-<domain>-schedule.timer` |
+| The panel | `tinykeel` |
+| A Node or Python app | `tinykeel-<domain>-app` |
+| Laravel queue workers | `tinykeel-<domain>-worker@1`, `@2`… |
+| Laravel scheduler | `tinykeel-<domain>-schedule.timer` |
 
 Use the usual tools over SSH:
 
 ```bash
-systemctl status skiff-example.com-app
-systemctl restart 'skiff-example.com-worker@*'
-journalctl -u skiff -n 100
+systemctl status tinykeel-example.com-app
+systemctl restart 'tinykeel-example.com-worker@*'
+journalctl -u tinykeel -n 100
 ```
 
 ## System updates
 
-Skiff doesn't upgrade the operating system for you. Ubuntu installs security updates on its own with `unattended-upgrades`; the [Security page](/docs/security#automatic-security-updates) shows whether it's on, turns it on, and can let the server reboot at night when an update needs it. For everything else, run now and then:
+TinyKeel doesn't upgrade the operating system for you. Ubuntu installs security updates on its own with `unattended-upgrades`; the [Security page](/docs/security#automatic-security-updates) shows whether it's on, turns it on, and can let the server reboot at night when an update needs it. For everything else, run now and then:
 
 ```bash
 sudo apt update && sudo apt upgrade
 ```
 
-Reboot when Ubuntu asks for it (`/var/run/reboot-required` exists). All of Skiff's services start again on boot.
+Reboot when Ubuntu asks for it (`/var/run/reboot-required` exists). All of TinyKeel's services start again on boot.

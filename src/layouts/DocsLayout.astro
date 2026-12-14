@@ -9,7 +9,7 @@ interface Props {
   headings?: { depth: number; slug: string; text: string }[];
 }
 const { frontmatter, headings = [] } = Astro.props;
-const repo = "https://github.com/abdielwilsn/skiff";
+const repo = "https://github.com/abdielwilsn/tinykeel";
 const path = Astro.url.pathname.replace(/\/$/, "") || "/docs";
 const flat = docsNav.flatMap((g) => g.items);
 const i = flat.findIndex((x) => x.href === path);
@@ -19,10 +19,10 @@ const toc = headings.filter((h) => h.depth === 2);
 const section = docsNav.find((g) => g.items.some((x) => x.href === path))?.title;
 const editURL = `https://github.com/abdielwilsn/skiff-website/blob/main/src/pages${path === "/docs" ? "/docs/index" : path}.md`;
 ---
-<Base title={`${frontmatter.title} · Skiff docs`} description={frontmatter.description}>
+<Base title={`${frontmatter.title} · TinyKeel docs`} description={frontmatter.description}>
   <header class="nav">
     <div class="docs-wide nav-row">
-      <a class="brand" href="/"><Logo size={26} /><span>Skiff</span></a>
+      <a class="brand" href="/"><Logo size={26} /><span>TinyKeel</span></a>
       <span class="docs-badge">Docs</span>
       <nav class="nav-links" aria-label="Site">
         <a href="/">Home</a>

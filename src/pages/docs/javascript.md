@@ -15,7 +15,7 @@ Pick the framework on **New site**; it fills in the type, start command and outp
 
 ## Node.js versions
 
-Each site picks a Node.js LTS version: **22, 24 or 26** (default 24). It's installed the first time a site needs it, from the official nodejs.org builds (checksum-verified, into `/opt/skiff/node/<major>`), with no apt repositories or install scripts. `node`, `npm` and `npx` are that version during deploys and commands.
+Each site picks a Node.js LTS version: **22, 24 or 26** (default 24). It's installed the first time a site needs it, from the official nodejs.org builds (checksum-verified, into `/opt/tinykeel/node/<major>`), with no apt repositories or install scripts. `node`, `npm` and `npx` are that version during deploys and commands.
 
 ## Package managers
 
@@ -41,15 +41,15 @@ The **start command** must start a server that listens on the port in `$PORT`. D
 | Astro (server) | `node ./dist/server/entry.mjs` |
 | Express, Fastify, others | `npm run start` |
 
-The app runs as a systemd service, `skiff-<domain>-app`, as the `skiff` user in the live release, with:
+The app runs as a systemd service, `tinykeel-<domain>-app`, as the `tinykeel` user in the live release, with:
 
-- `PORT`, a free port Skiff assigns, and `HOST=127.0.0.1`;
+- `PORT`, a free port TinyKeel assigns, and `HOST=127.0.0.1`;
 - `NODE_ENV=production`;
 - the variables in the site's `.env`.
 
 It restarts if it crashes, and on every deploy, rollback and `.env` save. **Restart** on the **Processes** page restarts it by hand. Workers and other commands can run next to it as [daemons](/docs/sites#daemons).
 
-After switching to a new release, Skiff waits for the app to answer on its port. If it doesn't start, **the previous release is put back automatically**, and the deploy is marked failed with the app's last log lines.
+After switching to a new release, TinyKeel waits for the app to answer on its port. If it doesn't start, **the previous release is put back automatically**, and the deploy is marked failed with the app's last log lines.
 
 > Make sure your server binds to `127.0.0.1` or `0.0.0.0` and reads `PORT`. Many frameworks do this by default; for Express, use `app.listen(process.env.PORT)`.
 

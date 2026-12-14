@@ -16,7 +16,7 @@ Each site has a **Commands** page with a text box and one-click presets for its 
 
 Commands:
 
-- run in the site's live release as the `skiff` user, with the site's PHP, Node.js or Python first on `PATH`, the same environment as the deploy script;
+- run in the site's live release as the `tinykeel` user, with the site's PHP, Node.js or Python first on `PATH`, the same environment as the deploy script;
 - can span several lines, running as a bash script that stops at the first failure;
 - run without a terminal, so prompts get their default answer. Pass `--force` where Artisan asks for it in production;
 - stream their output live and are kept in the site's history, with **Use again**.
@@ -31,7 +31,7 @@ The site's **Logs** page shows:
 
 - **App**: the output of a Node.js or Python app's service, from the systemd journal.
 - **Workers and scheduler**: the output of Laravel queue workers and `schedule:run`.
-- **laravel.log**: the end of `storage/logs/laravel.log`, read as the `skiff` user.
+- **laravel.log**: the end of `storage/logs/laravel.log`, read as the `tinykeel` user.
 
 Deploy logs are on the **Deployments** page, one per deploy, and every job (backups, restores, provisioning) has its own log page, linked from the dashboard's activity list.
 
@@ -40,9 +40,9 @@ Deploy logs are on the **Deployments** page, one per deploy, and every job (back
 The same logs over SSH:
 
 ```bash
-journalctl -u skiff-example.com-app -f            # a Node/Python app
-journalctl -u 'skiff-example.com-worker@*' -f     # queue workers
-journalctl -u skiff -f                            # the panel itself
-tail -f /home/skiff/example.com/shared/storage/logs/laravel.log
-ls /var/lib/skiff/logs/                           # every job's log
+journalctl -u tinykeel-example.com-app -f            # a Node/Python app
+journalctl -u 'tinykeel-example.com-worker@*' -f     # queue workers
+journalctl -u tinykeel -f                            # the panel itself
+tail -f /home/tinykeel/example.com/shared/storage/logs/laravel.log
+ls /var/lib/tinykeel/logs/                           # every job's log
 ```

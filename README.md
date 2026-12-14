@@ -1,6 +1,6 @@
-# Skiff website
+# TinyKeel website
 
-The marketing site for Skiff, built with [Astro](https://astro.build) as a
+The marketing site for TinyKeel, built with [Astro](https://astro.build) as a
 fully static page (no server, a few lines of JavaScript for the copy button).
 
 ```bash
@@ -18,12 +18,12 @@ npm run build    # static files in dist/
 3. Deploy. Every push to `main` redeploys the site, and pull requests get
    preview URLs.
 
-Skiff itself lives at [abdielwilsn/skiff](https://github.com/abdielwilsn/skiff).
+TinyKeel itself lives at [abdielwilsn/tinykeel](https://github.com/abdielwilsn/tinykeel).
 
 `vercel.json` adds a redirect so the site can serve as a short install URL:
 
 ```bash
-curl -fsSL https://<your-site>/install.sh | sudo bash
+curl -fsSL https://tinykeel.com/install.sh | sudo bash
 ```
 
 Edit content in `src/pages/index.astro`; styles live in `src/styles/global.css`.

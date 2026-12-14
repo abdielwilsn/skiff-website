@@ -47,7 +47,7 @@ export const docsNav: { title: string; items: { href: string; label: string }[] 
       { href: "/docs/panel", label: "The panel's address" },
       { href: "/docs/security", label: "Security" },
       { href: "/docs/notifications", label: "Notifications" },
-      { href: "/docs/updating", label: "Updating Skiff" },
+      { href: "/docs/updating", label: "Updating TinyKeel" },
       { href: "/docs/cli", label: "Command line" },
       { href: "/docs/troubleshooting", label: "Troubleshooting" },
     ],

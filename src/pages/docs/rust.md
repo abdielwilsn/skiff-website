@@ -1,19 +1,19 @@
 ---
 layout: ../../layouts/DocsLayout.astro
 title: Rust apps
-description: Deploy Laravel Rust, Axum, Actix, Rocket or any Rust web server. Skiff compiles it on the server, keeps the build cache between deploys, and runs the binary behind Nginx.
+description: Deploy Laravel Rust, Axum, Actix, Rocket or any Rust web server. TinyKeel compiles it on the server, keeps the build cache between deploys, and runs the binary behind Nginx.
 ---
 
 ## Frameworks
 
 On **New site**, pick one of these:
 
-| Framework | What Skiff sets up |
+| Framework | What TinyKeel sets up |
 |---|---|
 | **Laravel Rust (beta)** | The app server, the front end built with Vite, migrations on every deploy, and optional queue workers and scheduler |
 | **Axum, Actix, Rocket or other Rust server** | The app server. Node.js is optional, used only if the repository has a `package.json` |
 
-When you pick a repository, Skiff reads its top-level files and chooses the framework for you. A `Cargo.toml` that depends on `laravel-rust` means Laravel Rust; any other `Cargo.toml` means a plain Rust server.
+When you pick a repository, TinyKeel reads its top-level files and chooses the framework for you. A `Cargo.toml` that depends on `laravel-rust` means Laravel Rust; any other `Cargo.toml` means a plain Rust server.
 
 ## How Rust is installed
 
@@ -21,9 +21,9 @@ The first Rust deploy:
 
 1. Installs a C linker, `pkg-config` and OpenSSL headers with apt.
 2. Downloads `rustup-init` from `static.rust-lang.org` (checksum-verified).
-3. Installs the **stable** toolchain into `/opt/skiff/rust`.
+3. Installs the **stable** toolchain into `/opt/tinykeel/rust`.
 
-The toolchain is owned by root. Sites run its `cargo` and `rustc` directly, so a `rust-toolchain.toml` in your repository can't make Skiff download other toolchains. Skiff checks for a new stable release at most once a week, during a deploy.
+The toolchain is owned by root. Sites run its `cargo` and `rustc` directly, so a `rust-toolchain.toml` in your repository can't make TinyKeel download other toolchains. TinyKeel checks for a new stable release at most once a week, during a deploy.
 
 ## Builds
 
@@ -38,13 +38,13 @@ If your package has more than one binary, add `--bin <name>` to the `cargo build
 
 **Build cache.** Each site keeps its `target/` folder between deploys (in `shared/.cargo-target`), so a deploy recompiles only what changed. The first build of a project takes a few minutes; later ones usually take seconds. Crates downloaded from crates.io are shared by all sites. When Rust is updated, the cache is cleared once, because a new compiler can't reuse the old one's output. **Clear the build cache** on the **Commands** page clears it by hand.
 
-**Memory.** Compiling Rust needs memory, and on a server with too little, `rustc` gets killed. Skiff runs as many parallel compile jobs as available memory allows (about 1.5 GB each), and provisioning adds swap to servers with less than 2 GB. If memory and swap together are still under 2 GB, the deploy log warns you. Add more swap, or use a bigger server.
+**Memory.** Compiling Rust needs memory, and on a server with too little, `rustc` gets killed. TinyKeel runs as many parallel compile jobs as available memory allows (about 1.5 GB each), and provisioning adds swap to servers with less than 2 GB. If memory and swap together are still under 2 GB, the deploy log warns you. Add more swap, or use a bigger server.
 
 ## Running the app
 
-The start command (`bin/app` by default) runs as a systemd service, `skiff-<domain>-app`, as the `skiff` user in the live release, with:
+The start command (`bin/app` by default) runs as a systemd service, `tinykeel-<domain>-app`, as the `tinykeel` user in the live release, with:
 
-- `PORT` and `SERVER_PORT` set to the site's port, and `HOST` and `SERVER_HOST` set to `127.0.0.1`. Skiff sets these last, so a value in `.env` can't move the app away from the port Nginx proxies to;
+- `PORT` and `SERVER_PORT` set to the site's port, and `HOST` and `SERVER_HOST` set to `127.0.0.1`. TinyKeel sets these last, so a value in `.env` can't move the app away from the port Nginx proxies to;
 - `APP_BASE_PATH` set to the live release;
 - the variables in the site's `.env`.
 
@@ -61,10 +61,10 @@ The app restarts if it crashes, and on every deploy, rollback and `.env` save. I
 
 ## Laravel Rust
 
-[Laravel Rust](https://laravel.com/rust) is Laravel's Rust framework, released as a beta on December 1, 2026. Skiff runs it the way its deployment guide describes.
+[Laravel Rust](https://laravel.com/rust) is Laravel's Rust framework, released as a beta on December 1, 2026. TinyKeel runs it the way its deployment guide describes.
 
-- **`.env`.** On the first deploy, Skiff creates `.env` from `.env.example` with `APP_ENV=production` and `APP_DEBUG=false`, and generates an `APP_KEY`.
-- **Database.** With a new MySQL or PostgreSQL database, Skiff writes `DB_CONNECTION` and `DATABASE_URL`. Laravel Rust apps use PostgreSQL by default. For MySQL, switch the `laravel-rust` feature in `Cargo.toml` from `database-postgres` to `database-mysql`.
+- **`.env`.** On the first deploy, TinyKeel creates `.env` from `.env.example` with `APP_ENV=production` and `APP_DEBUG=false`, and generates an `APP_KEY`.
+- **Database.** With a new MySQL or PostgreSQL database, TinyKeel writes `DB_CONNECTION` and `DATABASE_URL`. Laravel Rust apps use PostgreSQL by default. For MySQL, switch the `laravel-rust` feature in `Cargo.toml` from `database-postgres` to `database-mysql`.
 - **Migrations.** They're compiled into the binary and run with `bin/app migrate --force` before the new release takes traffic.
 - **`storage/`** is shared between releases, so uploads, logs and a SQLite database survive deploys. For SQLite, set `DATABASE_URL=sqlite://storage/app/database.sqlite?mode=rwc`.
 - **Queue workers and scheduler.** These are on the site's **Processes** page. Workers run `bin/app queue:work` (with your options, e.g. `redis --tries=3`) and restart on every deploy. The scheduler runs `bin/app schedule:run` every minute, and `bin/app schedule:interrupt` after each deploy so sub-minute tasks pick up the new build.

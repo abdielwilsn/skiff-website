@@ -23,7 +23,7 @@ Redis isn't backed up. Neither are uploaded files in `storage/`; see [Files](#fi
 
 ## Where they're kept
 
-Files are gzipped into `/var/backups/skiff/<database>/`, readable by root only. Skiff keeps the newest **7** nightly and manual backups per database (configurable up to 90), plus the newest **3** taken before deploys, restores and imports.
+Files are gzipped into `/var/backups/tinykeel/<database>/`, readable by root only. TinyKeel keeps the newest **7** nightly and manual backups per database (configurable up to 90), plus the newest **3** taken before deploys, restores and imports.
 
 ### Off-site storage
 
@@ -40,7 +40,7 @@ A backup on the same server is lost if the server is. Under **Backups → Off-si
 
 Every backup is then also uploaded to `<folder>/<server>/<database>/` in the bucket. Old backups are deleted from the bucket along with the local copies. Saving the settings tests the connection first.
 
-Use a key that can only reach that bucket. The keys are stored in Skiff's root-only database and passed to curl on stdin, so they never appear in logs or process lists. Consider turning on versioning or object lock on the bucket, so a compromised server can't delete its own off-site history.
+Use a key that can only reach that bucket. The keys are stored in TinyKeel's root-only database and passed to curl on stdin, so they never appear in logs or process lists. Consider turning on versioning or object lock on the bucket, so a compromised server can't delete its own off-site history.
 
 ## Restoring
 
@@ -65,4 +65,4 @@ gunzip -c backup.sqlite.gz > database.sqlite         # SQLite
 
 ## Files
 
-Skiff backs up databases, not files. If your app stores uploads on the server (`storage/app` in Laravel), either keep them in object storage (S3, R2…) through your framework's filesystem settings, which is the better option, or back up `/home/skiff/<domain>/shared` yourself.
+TinyKeel backs up databases, not files. If your app stores uploads on the server (`storage/app` in Laravel), either keep them in object storage (S3, R2…) through your framework's filesystem settings, which is the better option, or back up `/home/tinykeel/<domain>/shared` yourself.

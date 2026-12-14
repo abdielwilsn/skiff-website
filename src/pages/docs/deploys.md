@@ -17,10 +17,10 @@ Jobs run one at a time on the server, in order. Each one has a live log on its j
 
 ## What happens during a deploy
 
-1. **Back up**: for Laravel and Python sites with a database, Skiff takes a backup first, so a bad migration can be undone. If the backup fails, the deploy stops and nothing changes. You can turn this off on the Backups page.
-2. **Fetch**: the newest commit of the branch is fetched into a git cache that only root can read, then unpacked into a new folder, `releases/<timestamp>/`, owned by the `skiff` user. The GitHub token is only ever in git's environment, so nothing running as your site can read it.
+1. **Back up**: for Laravel and Python sites with a database, TinyKeel takes a backup first, so a bad migration can be undone. If the backup fails, the deploy stops and nothing changes. You can turn this off on the Backups page.
+2. **Fetch**: the newest commit of the branch is fetched into a git cache that only root can read, then unpacked into a new folder, `releases/<timestamp>/`, owned by the `tinykeel` user. The GitHub token is only ever in git's environment, so nothing running as your site can read it.
 3. **Link shared files**: `.env`, Laravel's `storage/` and the SQLite database are linked into the release from `shared/`, so they survive deploys. On the first deploy, `.env` is created from `.env.example`.
-4. **Build**: the site's [deploy script](/docs/deploy-script) runs in the release as the `skiff` user: installing dependencies, building assets, running migrations.
+4. **Build**: the site's [deploy script](/docs/deploy-script) runs in the release as the `tinykeel` user: installing dependencies, building assets, running migrations.
 5. **Switch**: only if every step succeeded, `current` is pointed at the new release with an atomic rename. Nginx and PHP-FPM reload, and app processes, queue workers and the scheduler restart on the new code.
 6. **Check**: Node and Python apps must answer on their port after the switch. If one doesn't start, the previous release is put back automatically and the deploy is marked failed, with the app's last log lines.
 7. **Clean up**: the five newest releases are kept. Older ones are deleted, and `node_modules` is dropped from releases that aren't live.
@@ -43,7 +43,7 @@ In a site's **Settings → Git**, **Turn on** adds a webhook to the GitHub repos
 
 ## Rolling back
 
-The site's **Deployments** page lists the kept releases. **Roll back** switches `current` to an older release instantly. Skiff rebuilds Laravel's config cache from the current `.env` and restarts the site's processes.
+The site's **Deployments** page lists the kept releases. **Roll back** switches `current` to an older release instantly. TinyKeel rebuilds Laravel's config cache from the current `.env` and restarts the site's processes.
 
 Database migrations that ran since that release are **not** undone. To go back fully, also [restore the backup](/docs/backups#restoring) taken before the deploy you're undoing.
 
