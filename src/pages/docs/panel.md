@@ -6,13 +6,13 @@ description: Serve the panel at its own domain with a trusted certificate, reach
 
 ## Out of the box
 
-The panel listens on port **8090** and speaks HTTPS from the first start, with a self-signed certificate. Your browser warns about it once; check the fingerprint against `sudo skiff tls-fingerprint`.
+The panel listens on port **8090** and speaks HTTPS from the first start, with a self-signed certificate. Your browser warns about it once; check the fingerprint against `sudo tinykeel tls-fingerprint`.
 
-Plain HTTP on that port is only answered for requests from the server itself, such as SSH tunnels and Skiff's own proxy. Anything else is redirected to HTTPS.
+Plain HTTP on that port is only answered for requests from the server itself, such as SSH tunnels and TinyKeel's own proxy. Anything else is redirected to HTTPS.
 
 ## Giving the panel a domain
 
-In **Settings → Panel address & HTTPS**, enter a domain such as `panel.example.com` that points at the server. Skiff:
+In **Settings → Panel address & HTTPS**, enter a domain such as `panel.example.com` that points at the server. TinyKeel:
 
 1. Writes an Nginx reverse proxy from that domain to the panel on `127.0.0.1:8090`.
 2. Gets a Let's Encrypt certificate for it with certbot, the same way sites do. If that fails, the proxy is removed again, so nothing is left half-configured.
@@ -40,20 +40,20 @@ ssh -L 8090:localhost:8090 root@your-server
 If the panel's domain stops resolving or its certificate expires, run on the server:
 
 ```bash
-sudo skiff reset-panel-domain
+sudo tinykeel reset-panel-domain
 ```
 
 The panel answers on `https://IP:8090` again within seconds. Set the domain up again from Settings once it's fixed.
 
 ## Your own reverse proxy
 
-To put the panel behind a proxy you run yourself, such as Caddy or a load balancer, start Skiff with its public URL so it builds links and callbacks correctly:
+To put the panel behind a proxy you run yourself, such as Caddy or a load balancer, start TinyKeel with its public URL so it builds links and callbacks correctly:
 
 ```bash
-sudo systemctl edit skiff
+sudo systemctl edit tinykeel
 # [Service]
-# Environment=SKIFF_URL=https://panel.example.com
-sudo systemctl restart skiff
+# Environment=TINYKEEL_URL=https://panel.example.com
+sudo systemctl restart tinykeel
 ```
 
 Proxy to `http://127.0.0.1:8090` from the same machine. Requests from other machines must use HTTPS.
@@ -63,5 +63,5 @@ Proxy to `http://127.0.0.1:8090` from the same machine. Requests from other mach
 Choose the port when installing, with `--port`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/abdielwilsn/skiff/main/scripts/install.sh | sudo bash -s -- --port 9000
+curl -fsSL https://raw.githubusercontent.com/abdielwilsn/tinykeel/main/scripts/install.sh | sudo bash -s -- --port 9000
 ```

@@ -7,14 +7,14 @@ const sites = [
 ];
 const nav = ["Sites", "Server", "Repositories", "Databases", "Backups", "Settings"];
 ---
-<div class="mock" aria-label="The Skiff panel: a sidebar, server stats and three deployed sites with their staging environments" role="img">
+<div class="mock" aria-label="The TinyKeel panel: a sidebar, server stats and three deployed sites with their staging environments" role="img">
   <div class="mock-bar">
     <span class="dots"><i></i><i></i><i></i></span>
     <span class="mock-url">panel.yourdomain.com</span>
   </div>
   <div class="mock-app">
     <aside class="mock-side" aria-hidden="true">
-      <span class="mock-brand"><Logo size={18} /> Skiff</span>
+      <span class="mock-brand"><Logo size={18} /> TinyKeel</span>
       <span class="mock-pill"><i></i>your-vps<em>Self-hosted</em></span>
       <ul class="mock-nav">
         {nav.map((n, i) => <li class={i === 0 ? "on" : ""}>{n}</li>)}

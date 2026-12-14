@@ -10,9 +10,9 @@ None of them are part of provisioning. On the **Databases** page, install each o
 
 | Service | Details |
 |---|---|
-| **MySQL 8** | From Ubuntu's packages. Skiff administers it as root over the Unix socket, so no root password exists. On servers with less than 2 GB of RAM, a config file trims it to fit (no performance schema, a 64–128 MB buffer pool, 50 connections). |
+| **MySQL 8** | From Ubuntu's packages. TinyKeel administers it as root over the Unix socket, so no root password exists. On servers with less than 2 GB of RAM, a config file trims it to fit (no performance schema, a 64–128 MB buffer pool, 50 connections). |
 | **PostgreSQL** | From Ubuntu's packages (16 on Ubuntu 24.04). Administered as the `postgres` system user. On small servers, `shared_buffers` and `max_connections` are lowered. |
-| **Redis** | From Ubuntu's packages, with a password Skiff generates (shown on the Databases page). |
+| **Redis** | From Ubuntu's packages, with a password TinyKeel generates (shown on the Databases page). |
 
 PHP's `mysql` and `pgsql` extensions come with every PHP version.
 
@@ -44,14 +44,14 @@ Laravel's `database/database.sqlite` and Django's `db.sqlite3` live in the site'
 
 Connect Redis when creating a site, or with **Use Redis** on its Overview:
 
-- **Laravel** gets `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD` and a `REDIS_PREFIX` of its own, such as `app_example_com_`, so sites and their staging environments never see each other's keys. Optionally (on by default) `CACHE_STORE`, `SESSION_DRIVER` and `QUEUE_CONNECTION` switch to `redis`. Skiff installs the `phpredis` extension.
+- **Laravel** gets `REDIS_HOST`, `REDIS_PORT`, `REDIS_PASSWORD` and a `REDIS_PREFIX` of its own, such as `app_example_com_`, so sites and their staging environments never see each other's keys. Optionally (on by default) `CACHE_STORE`, `SESSION_DRIVER` and `QUEUE_CONNECTION` switch to `redis`. TinyKeel installs the `phpredis` extension.
 - **Other apps** get `REDIS_URL=redis://default:password@127.0.0.1:6379/0`.
 
 The site's app or workers restart to pick it up. Redis isn't backed up: it holds caches, sessions and queued jobs, which are meant to be short-lived.
 
 ## Search engines
 
-> New in Skiff v0.4.9.
+> New in TinyKeel v0.4.9.
 
 The **Databases & search** page installs **Meilisearch** or **Typesense** in one click. Both listen on this server only:
 
@@ -62,7 +62,7 @@ Connect a site with **Use Meilisearch** or **Use Typesense** on its Overview. Ea
 
 ## Database browser
 
-> New in Skiff v0.5.0.
+> New in TinyKeel v0.5.0.
 
 **Browse** next to a database (on Databases & search, or on its site's Overview) opens it in the panel: no SSH tunnel, phpMyAdmin or Adminer needed. It works for MySQL, PostgreSQL and Laravel's SQLite file (`database/database.sqlite`; **Browse SQLite** on the site's Overview).
 
@@ -72,7 +72,7 @@ Connect a site with **Use Meilisearch** or **Use Typesense** on its Overview. Ea
 - **SQL**: run any query. It's **read-only** unless you tick **Allow changes** and confirm, so a stray `DELETE` does nothing by accident. Results show up to 1,000 rows; a query stops after 30 seconds. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> runs it. SQLite runs one statement at a time.
 - **Download CSV**: a table's rows (up to 100,000) as a CSV file.
 
-Queries run as the database's own user, never as MySQL's or PostgreSQL's administrator, so the browser can do exactly what the site can. SQLite files are opened as the site's user. Queries with changes allowed are noted in Skiff's log (`journalctl -u skiff`). Take a backup first (Backups page) before changing data by hand.
+Queries run as the database's own user, never as MySQL's or PostgreSQL's administrator, so the browser can do exactly what the site can. SQLite files are opened as the site's user. Queries with changes allowed are noted in TinyKeel's log (`journalctl -u tinykeel`). Take a backup first (Backups page) before changing data by hand.
 
 ## Connecting from your computer
 
@@ -95,4 +95,4 @@ sudo -u postgres psql                     # PostgreSQL superuser
 sudo -u postgres psql -d app_example_com
 ```
 
-Passwords are stored in Skiff's root-only database so the panel can show them, and reach the database over stdin, so they never appear in job logs or process lists.
+Passwords are stored in TinyKeel's root-only database so the panel can show them, and reach the database over stdin, so they never appear in job logs or process lists.

@@ -4,15 +4,15 @@ title: Notifications
 description: Get told by email, Slack, Discord, Telegram or a webhook when a deploy fails, the disk fills up or a process stops.
 ---
 
-> New in Skiff v0.4.9.
+> New in TinyKeel v0.4.9.
 
-The **Notifications** page tells Skiff where to reach you, and about what. Nothing is sent until you set up at least one place.
+The **Notifications** page tells TinyKeel where to reach you, and about what. Nothing is sent until you set up at least one place.
 
 ## Where they go
 
 Use one or several:
 
-- **Email**, through any SMTP service (Postmark, Resend, Mailgun, Amazon SES, or your mail provider's SMTP server). Port 587 uses STARTTLS, 465 uses TLS; Skiff never sends the password without encryption.
+- **Email**, through any SMTP service (Postmark, Resend, Mailgun, Amazon SES, or your mail provider's SMTP server). Port 587 uses STARTTLS, 465 uses TLS; TinyKeel never sends the password without encryption.
 - **Slack**: an [incoming webhook](https://api.slack.com/messaging/webhooks) URL for the channel.
 - **Discord**: in the channel's settings, **Integrations → Webhooks → New webhook → Copy webhook URL**.
 - **Telegram**: create a bot with [@BotFather](https://t.me/BotFather), send it a message, and enter the bot's token and your chat ID (find it with [@userinfobot](https://t.me/userinfobot); a group's ID starts with `-100`).

@@ -4,6 +4,7 @@ import "../styles/global.css";
 
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/(?<=.)\/$/, ""), Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -16,6 +17,9 @@ const { title, description } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="TinyKeel" />
+    <link rel="canonical" href={canonical} />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>

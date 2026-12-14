@@ -19,7 +19,7 @@ Change the module path (`main:app`, `app:app`) on the site's **Processes** page 
 
 ## How Python is installed
 
-Python comes from [uv](https://docs.astral.sh/uv/). The first Python deploy downloads the uv binary from its GitHub release (checksum-verified) into `/opt/skiff/uv`, and uv installs the chosen Python into `/opt/skiff/python`. Both are owned by root. No apt packages or PPAs are involved, so the system Python is never touched.
+Python comes from [uv](https://docs.astral.sh/uv/). The first Python deploy downloads the uv binary from its GitHub release (checksum-verified) into `/opt/tinykeel/uv`, and uv installs the chosen Python into `/opt/tinykeel/python`. Both are owned by root. No apt packages or PPAs are involved, so the system Python is never touched.
 
 ## Dependencies
 
@@ -44,11 +44,11 @@ Also:
 - **`ALLOWED_HOSTS`**: add your domain, or read it from `.env`.
 - **`$WSGI_MODULE`** is set to the package that holds `wsgi.py`, so the default start command works without editing. Set `WSGI_MODULE` in `.env` to override it.
 - **SQLite**: Django's default `db.sqlite3` next to `manage.py` lives in `shared/`, so it survives deploys, and it's backed up.
-- **Databases**: with a MySQL or PostgreSQL database, Skiff writes `DATABASE_URL`. Read it with [dj-database-url](https://github.com/jazzband/dj-database-url), and add the driver (`psycopg` or `mysqlclient`) to your requirements.
+- **Databases**: with a MySQL or PostgreSQL database, TinyKeel writes `DATABASE_URL`. Read it with [dj-database-url](https://github.com/jazzband/dj-database-url), and add the driver (`psycopg` or `mysqlclient`) to your requirements.
 
 ## Running the app
 
-The start command runs as a systemd service, `skiff-<domain>-app`, as the `skiff` user in the live release, with:
+The start command runs as a systemd service, `tinykeel-<domain>-app`, as the `tinykeel` user in the live release, with:
 
 - the release's `.venv` first on `PATH`;
 - `PORT` and `HOST=127.0.0.1`;
@@ -58,4 +58,4 @@ It restarts if it crashes and on every deploy, rollback and `.env` save. If a ne
 
 ## Background workers
 
-For Celery, RQ or similar, add a systemd service over SSH that runs as `skiff` in `/home/skiff/<domain>/current` with `.venv/bin` on `PATH`, and restart it at the end of your deploy script.
+For Celery, RQ or similar, add a systemd service over SSH that runs as `tinykeel` in `/home/tinykeel/<domain>/current` with `.venv/bin` on `PATH`, and restart it at the end of your deploy script.

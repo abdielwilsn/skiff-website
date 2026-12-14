@@ -15,12 +15,12 @@ The live site is unchanged; a failed deploy never switches over. Open the deploy
 - **`composer install` or `npm ci` failed**: usually a lockfile that's out of date with `composer.json` or `package.json`, or a package that needs a newer runtime. Commit an updated lockfile, or change the PHP or Node.js version on the Overview.
 - **Killed, or out of memory**: the build needs more RAM than the server has. Make sure swap is on (provisioning adds it below 2 GB), or build assets in CI and commit them.
 - **`cargo build` failed with `--locked`**: `Cargo.lock` is out of date with `Cargo.toml`. Run `cargo build` locally and commit the updated lockfile.
-- **`cargo build` was killed**: compiling Rust needs about 1.5 GB per parallel job. Skiff lowers the number of jobs on small servers, but 1 GB with little swap may still not be enough. Add swap or use a bigger server.
+- **`cargo build` was killed**: compiling Rust needs about 1.5 GB per parallel job. TinyKeel lowers the number of jobs on small servers, but 1 GB with little swap may still not be enough. Add swap or use a bigger server.
 - **`php artisan migrate` failed**: fix the migration and deploy again. Nothing was switched, and the backup taken before the deploy is on the Backups page.
 
 ### The app didn't start (Node.js, Python, Rust or Go)
 
-Skiff put the previous release back. The log ends with the app's last output. Common causes:
+TinyKeel put the previous release back. The log ends with the app's last output. Common causes:
 
 - The app doesn't listen on `$PORT`, or listens on a fixed port.
 - The start command is wrong for the framework. Check the build's output folder, such as `.output` or `dist`.
@@ -42,7 +42,7 @@ If it belongs to an organization, the organization may restrict OAuth apps. See 
 
 Nginx can't reach the app or PHP-FPM:
 
-- **Node.js, Python, Rust or Go**: the app is stopped or crashing. Check the site's **Logs** page, or `journalctl -u skiff-<domain>-app`.
+- **Node.js, Python, Rust or Go**: the app is stopped or crashing. Check the site's **Logs** page, or `journalctl -u tinykeel-<domain>-app`.
 - **Laravel**: PHP-FPM for the site's version isn't running: `systemctl status php8.4-fpm`.
 
 ### 500 error on a Laravel site
@@ -53,7 +53,7 @@ Look at `laravel.log` on the site's Logs page. Typical causes are a missing `APP
 
 The domain is behind Cloudflare's proxy and the site has no certificate on the server yet. See [Behind Cloudflare](/docs/https#behind-cloudflare) for the four steps.
 
-### My site's domain shows the Skiff login page
+### My site's domain shows the TinyKeel login page
 
 The site doesn't have HTTPS yet, and you opened it with `https://`. Before v0.4.5, Nginx answered HTTPS requests for a domain without a certificate with the panel, the only HTTPS site on the server. Press **Enable HTTPS** on the site's **Domains** page, or open it with `http://` until then.
 
@@ -76,7 +76,7 @@ Check the **output folder** in the site's **Settings** matches where the build w
 
 ### "Unable to locate package php8.x-fpm"
 
-Skiff before v0.4.2 used `ppa:ondrej/php`, which is frozen and has no packages for Ubuntu 26.04. Update Skiff by running the install command again; it moves the server to packages.sury.org and installs PHP from there.
+TinyKeel before v0.4.2 used `ppa:ondrej/php`, which is frozen and has no packages for Ubuntu 26.04. Update TinyKeel by running the install command again; it moves the server to packages.sury.org and installs PHP from there.
 
 ## Databases
 
@@ -93,7 +93,7 @@ See [If an import fails](/docs/importing#if-an-import-fails). The safety backup 
 ### I forgot my password
 
 ```bash
-sudo skiff reset-admin
+sudo tinykeel reset-admin
 ```
 
 It prints a new setup link to create the account again. Your sites, settings and GitHub connection are kept.
@@ -101,13 +101,13 @@ It prints a new setup link to create the account again. Your sites, settings and
 ### I lost my two-factor device
 
 ```bash
-sudo skiff disable-2fa
+sudo tinykeel disable-2fa
 ```
 
 ### The panel's domain stopped working
 
 ```bash
-sudo skiff reset-panel-domain
+sudo tinykeel reset-panel-domain
 ```
 
 The panel answers on `https://IP:8090` again.
@@ -115,13 +115,13 @@ The panel answers on `https://IP:8090` again.
 ### The panel isn't responding
 
 ```bash
-systemctl status skiff
-journalctl -u skiff -n 100
-sudo systemctl restart skiff
+systemctl status tinykeel
+journalctl -u tinykeel -n 100
+sudo systemctl restart tinykeel
 ```
 
 Sites keep running while the panel is down.
 
 ## Still stuck?
 
-Search or open an issue on [GitHub](https://github.com/abdielwilsn/skiff/issues). Include the job's log, your Ubuntu version and `skiff version`, but remove secrets first.
+Search or open an issue on [GitHub](https://github.com/abdielwilsn/tinykeel/issues). Include the job's log, your Ubuntu version and `tinykeel version`, but remove secrets first.

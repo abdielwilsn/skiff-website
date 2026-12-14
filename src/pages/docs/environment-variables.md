@@ -1,12 +1,12 @@
 ---
 layout: ../../layouts/DocsLayout.astro
 title: Environment variables
-description: Each site has one .env file, kept outside its releases. Edit it in the panel; Skiff applies the change to the running app.
+description: Each site has one .env file, kept outside its releases. Edit it in the panel; TinyKeel applies the change to the running app.
 ---
 
 ## Where it lives
 
-A site's variables are in `/home/skiff/<domain>/shared/.env`. Every release links to it, so it survives deploys and rollbacks. On the first deploy, Skiff creates it from the repository's `.env.example` if there is one.
+A site's variables are in `/home/tinykeel/<domain>/shared/.env`. Every release links to it, so it survives deploys and rollbacks. On the first deploy, TinyKeel creates it from the repository's `.env.example` if there is one.
 
 ## Editing
 
@@ -19,13 +19,13 @@ Open the site's **Env variables** page. It reads the file live from the server, 
 
 ## History
 
-> New in Skiff v0.4.9.
+> New in TinyKeel v0.4.9.
 
-**History** on the Env variables page lists every version of `.env` Skiff has seen: saved in the editor, written by Skiff (connecting a database, Redis or search, a domain change) or changed on the server some other way. Each shows which variables were added (+), changed (~) or removed (−), and the whole file on demand. **Restore this version** puts it back (the current one stays in the history) and restarts what reads `.env` when it starts. The last 30 versions of each site are kept, in the panel's database.
+**History** on the Env variables page lists every version of `.env` TinyKeel has seen: saved in the editor, written by TinyKeel (connecting a database, Redis or search, a domain change) or changed on the server some other way. Each shows which variables were added (+), changed (~) or removed (−), and the whole file on demand. **Restore this version** puts it back (the current one stays in the history) and restarts what reads `.env` when it starts. The last 30 versions of each site are kept, in the panel's database.
 
-## Variables Skiff writes for you
+## Variables TinyKeel writes for you
 
-Skiff adds or updates some variables, and leaves the rest of the file alone:
+TinyKeel adds or updates some variables, and leaves the rest of the file alone:
 
 | When | Variables |
 |---|---|
@@ -39,13 +39,13 @@ Skiff adds or updates some variables, and leaves the rest of the file alone:
 ## How apps receive them
 
 - **Laravel** reads `.env` itself (or its cached config).
-- **Node.js and Python apps**: Skiff's `env-exec` loads `.env` into the app's environment when its service starts, as the `skiff` user. `PORT`, `HOST=127.0.0.1` and, for Node, `NODE_ENV=production` are set too; a `PORT` in `.env` is overridden by Skiff's.
+- **Node.js and Python apps**: TinyKeel's `env-exec` loads `.env` into the app's environment when its service starts, as the `tinykeel` user. `PORT`, `HOST=127.0.0.1` and, for Node, `NODE_ENV=production` are set too; a `PORT` in `.env` is overridden by TinyKeel's.
 - **Commands** on the Commands page and the deploy script run in the same folder, so tools that read `.env` see it.
 
 The format is the usual one: `KEY=value` lines, optional quotes, and `#` comments.
 
 ## Keeping secrets safe
 
-- `.env` is readable by the `skiff` user, which all sites share. Keep apps you don't trust on separate servers. See [Security](/docs/security).
+- `.env` is readable by the `tinykeel` user, which all sites share. Keep apps you don't trust on separate servers. See [Security](/docs/security).
 - Database passwords reach `.env` through an environment variable, never a command line, so they don't show up in job logs or process lists.
 - Staging environments start with a copy of production's `.env`. Change the keys that must differ, such as payment or mail credentials, on the environment's own Env variables page.
