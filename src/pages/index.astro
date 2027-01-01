@@ -36,7 +36,7 @@ const features = [
 const steps = [
   { n: "1", t: "Install", b: "SSH in and paste one command. TinyKeel verifies its own checksum, starts up and prints a one-time HTTPS setup link.", code: `<span class="c">$</span> curl -fsSL …/install.sh | sudo bash
 <span class="ok">==&gt;</span> Verifying checksum
-<span class="ok">==&gt;</span> TinyKeel v0.5.3 is running.` },
+<span class="ok">==&gt;</span> TinyKeel v0.5.4 is running.` },
   { n: "2", t: "Connect", b: "Provision the box in one click, put the panel on its own HTTPS domain and connect your GitHub account.", code: `<span class="ok">==&gt;</span> Installing Nginx and PHP 8.4
 <span class="ok">==&gt;</span> Configuring PHP-FPM
 <span class="ok">✓</span> Server is ready` },
@@ -47,7 +47,7 @@ const steps = [
 
 const faqs = [
   { q: "Which stacks can I deploy today?", a: "Laravel; JavaScript (Next.js, Nuxt, SvelteKit, Remix, Astro and any Node server, plus static sites and SPAs); Python (Django, FastAPI, Flask or any WSGI/ASGI app); Rust (Laravel Rust, Axum, Actix, Rocket); and Go (net/http, Gin, Echo, Fiber, Chi). TinyKeel reads your repository and picks the preset; adjust the build and start commands if your setup is different." },
-  { q: "What does TinyKeel cost?", a: "The self-hosted panel is free and open source — it runs on the server you already pay for, with no per-server or per-site fee. TinyKeel Cloud, a fully managed version we host for you, is coming soon and will be the paid option; join the waitlist if you'd rather not run the server yourself." },
+  { q: "What does TinyKeel cost?", a: "The self-hosted panel is free and open source — it runs on the server you already pay for, with no per-server or per-site fee. TinyKeel Cloud, a fully managed version we host for you, is the paid option and is in private beta now; leave your email to apply for an invite if you'd rather not run the server yourself." },
   { q: "Can I look at my data without phpMyAdmin?", a: "Yes. The database browser shows each table's rows (sorted, filtered, page by page) and structure, runs SQL and exports CSV, for MySQL, PostgreSQL and SQLite. It's read-only unless you allow changes, and runs as the database's own user." },
   { q: "Can I have a staging site?", a: "Yes. Add a staging (or preview) environment to any site: same repo and setup, its own branch, domain, .env and database. Test there, then promote the exact commit to production in one click; production's database is backed up first." },
   { q: "Are my databases backed up?", a: "Nightly and before every deploy, kept on the server and optionally copied to S3, R2, B2, Spaces or any S3-compatible bucket. Restores take a safety backup first and are one click." },
@@ -85,7 +85,7 @@ const faqs = [
   <main>
     <section class="hero">
       <div class="wrap hero-inner">
-        <a class="pill-tag" href={`${repo}/releases/latest`} target="_blank" rel="noopener"><b>v0.5.3</b> now deploys Rust &amp; Go <span class="chev" aria-hidden="true">›</span></a>
+        <a class="pill-tag" href={`${repo}/releases/latest`} target="_blank" rel="noopener"><b>v0.5.4</b> now deploys Rust &amp; Go <span class="chev" aria-hidden="true">›</span></a>
         <h1>You push. It ships.</h1>
         <p class="lead">TinyKeel is a tiny panel you install on your own VPS. Point it at a repo — Laravel, Next.js, Django, FastAPI, Rust, Go — and it handles the runtime, Nginx, TLS, databases, workers, builds and backups. Deploys driven by <code>git push</code>, on a server that stays yours.</p>
         <div class="hero-actions">
@@ -201,17 +201,17 @@ php artisan optimize</code></pre>
         <div class="panel on-ink">
           <div class="panel-grid">
             <div>
-              <span class="soon"><i></i>TinyKeel Cloud — coming soon</span>
+              <span class="soon"><i></i>TinyKeel Cloud — private beta</span>
               <h2>Rather not run the server? We will.</h2>
-              <p>The same panel, fully managed and hosted by us — the deploys, rollbacks, databases and backups you'd self-host, without a VPS to look after. Same tool, your choice of who runs it.</p>
+              <p>The same panel, fully managed and hosted by us — the deploys, rollbacks, databases and backups you'd self-host, without a VPS to look after. We're inviting a first group of teams now; leave your email and we'll reach out with an invite.</p>
             </div>
             <div>
               <form class="waitlist" data-endpoint={waitlistEndpoint}>
                 <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" autocomplete="email" />
                 <div class="hp" aria-hidden="true"><label>Company website<input type="text" name="company_url" tabindex="-1" autocomplete="off" /></label></div>
-                <button class="btn btn-white" type="submit">Join the waitlist</button>
+                <button class="btn btn-white" type="submit">Apply for access</button>
               </form>
-              <p class="waitlist-note">One email when Cloud opens. Prefer to self-host? It stays free and open source.</p>
+              <p class="waitlist-note">We'll email you an invite as beta spots open. Prefer to self-host? It stays free and open source.</p>
               <p class="waitlist-msg" role="status" aria-live="polite"></p>
             </div>
           </div>
@@ -276,17 +276,17 @@ php artisan optimize</code></pre>
       // Honeypot: a real person never sees or fills this field. If it has a
       // value it's a bot — show success but don't send anything.
       if (trap) {
-        msg.textContent = "You're on the list. We'll email you when Cloud opens.";
+        msg.textContent = "You're on the list. We'll email you an invite as beta spots open.";
         msg.classList.add("show");
         form.reset();
         return;
       }
       if (!endpoint) {
-        msg.textContent = "You're early — the waitlist opens with Cloud. Watch releases on GitHub to hear first.";
+        msg.textContent = "You're early — beta invites are going out in waves. Watch releases on GitHub to hear first.";
         msg.classList.add("show");
         return;
       }
-      if (btn) { btn.disabled = true; btn.textContent = "Joining…"; }
+      if (btn) { btn.disabled = true; btn.textContent = "Applying…"; }
       try {
         // Form-encoded + no-cors keeps this a "simple" request, which a Google
         // Apps Script Web App accepts without a CORS preflight. The response is
@@ -297,14 +297,14 @@ php artisan optimize</code></pre>
           mode: "no-cors",
           body: new URLSearchParams({ email, source: "tinykeel.com" }),
         });
-        msg.textContent = "You're on the list. We'll email you when Cloud opens.";
+        msg.textContent = "You're on the list. We'll email you an invite as beta spots open.";
         msg.classList.add("show");
         form.reset();
       } catch {
         msg.textContent = "Couldn't sign you up just now — please try again shortly.";
         msg.classList.add("show", "err");
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "Join the waitlist"; }
+        if (btn) { btn.disabled = false; btn.textContent = "Apply for access"; }
       }
     });
   </script>
